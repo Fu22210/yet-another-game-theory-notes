@@ -5,6 +5,17 @@ export const AUTHOR_EMAIL = 'kariagin.tm@phystech.edu';
 export const BRAINLAB_RESEARCH_URL = 'https://github.com/brain-lab-research';
 const repository = process.env.GITHUB_REPOSITORY;
 export const REPO_URL = repository ? `https://github.com/${repository}` : undefined;
+export const lectureLinks = [
+  {
+    url: 'https://www.youtube.com/playlist?list=PL4_hYwCyhAvax59QcEgEVfbs3F8sSAmci',
+    en: 'MIPT lectures on YouTube (in Russian, fall 2025)',
+    ru: 'Лекции МФТИ на YouTube (осень 2025)',
+  },
+  { url: 'https://www.youtube.com/watch?v=8ko_AJEcHvM', en: 'Introduction', ru: 'Введение' },
+  { url: 'https://www.youtube.com/watch?v=SP0uezxVOqk', en: 'Nash’s theorem', ru: 'Теорема Нэша' },
+  { url: 'https://www.youtube.com/watch?v=tgvovOsE_10', en: 'Auctions', ru: 'Аукционы' },
+];
+
 export const UI: Record<
   Lang,
   {

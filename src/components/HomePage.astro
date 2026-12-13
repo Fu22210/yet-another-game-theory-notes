@@ -5,6 +5,7 @@ import {
   AUTHOR_EMAIL,
   AUTHOR_GITHUB_URL,
   BRAINLAB_RESEARCH_URL,
+  lectureLinks,
   REPO_URL,
   UI,
 } from '../data/i18n';
@@ -134,6 +135,9 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
             <h2 class="fm-label">{t.aboutHeading}</h2>
             <div class="fm-content">
               <p>{t.about}</p>
+              <p class="fm-links">
+                {lectureLinks.map((lecture) => <a href={lecture.url}>{lecture[lang]}</a>)}
+              </p>
               <p class="fm-caveat">{t.errorsNote}</p>
             </div>
           </div>
