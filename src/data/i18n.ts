@@ -12,12 +12,6 @@ export const lecturePlaylist = {
   title: { en: 'MIPT game theory lectures in Russian, fall 2025', ru: 'Курс теории игр МФТИ, осень 2025' },
 };
 
-export const lectureLinks = [
-  { url: 'https://www.youtube.com/watch?v=8ko_AJEcHvM', en: 'Introduction', ru: 'Введение' },
-  { url: 'https://www.youtube.com/watch?v=SP0uezxVOqk', en: 'Nash’s theorem', ru: 'Теорема Нэша' },
-  { url: 'https://www.youtube.com/watch?v=tgvovOsE_10', en: 'Auctions', ru: 'Аукционы' },
-];
-
 export const UI: Record<
   Lang,
   {

@@ -8,7 +8,6 @@ import {
   AUTHOR_EMAIL,
   AUTHOR_GITHUB_URL,
   BRAINLAB_RESEARCH_URL,
-  lectureLinks,
   lecturePlaylist,
   REPO_URL,
   UI,
@@ -143,9 +142,6 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
             <h2 class="fm-label">{t.aboutHeading}</h2>
             <div class="fm-content">
               <p>{t.about}</p>
-              <p class="fm-links">
-                {lectureLinks.map((lecture) => <a href={lecture.url}><Icon name="play" />{lecture[lang]}</a>)}
-              </p>
               <p class="fm-caveat">{t.errorsNote}</p>
             </div>
           </div>
