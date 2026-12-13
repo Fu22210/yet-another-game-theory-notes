@@ -24,17 +24,18 @@ export const UI: Record<
     navHome: string;
     navNotes: string;
     readNotesCta: string;
-    repoLinkLabel: string;
-    aboutHeading: string;
     about: string;
     errorsNote: string;
+    concertTitle: string;
+    concertNote: string;
+    bach: string;
+    stravinsky: string;
+    contactInvite: string;
+    skipContent: string;
     authorHeading: string;
-    authorBioStart: string;
     authorName: string;
     authorBioMid: string;
     brainLabName: string;
-    authorBioEnd: string;
-    emailLabel: string;
     contributingHeading: string;
     localContributing: string;
     contributingStart: string;
@@ -56,7 +57,6 @@ export const UI: Record<
     emptyRail: string;
     emptyHome: string;
     emptyNotes: string;
-    notesLead: string;
   }
 > = {
   en: {
@@ -69,20 +69,20 @@ export const UI: Record<
     navHome: 'Overview',
     navNotes: 'Notes',
     readNotesCta: 'Read the notes',
-    repoLinkLabel: 'View repository',
-    aboutHeading: 'About',
     about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to supplement the lectures with applications of game theory that I found particularly interesting.',
     errorsNote:
-      'These are living study notes, so typos, rough derivations, and mistakes are possible. Please treat proofs and formulas critically.',
+      'There may be mistakes in the notes, including in the formulas and proofs.',
+    concertTitle: 'Bach or Stravinsky?',
+    concertNote: 'Two friends want to attend the same concert. Each cell gives the payoff to the row player first, then the column player.',
+    bach: 'Bach',
+    stravinsky: 'Stravinsky',
+    contactInvite: 'For questions or suggestions, write to',
+    skipContent: 'Skip to content',
     authorHeading: 'Author',
-    authorBioStart: 'Written by ',
     authorName: 'Timofey Karyagin',
-    authorBioMid: ', researcher at ',
+    authorBioMid: ', a researcher at ',
     brainLabName: 'BRAIn Lab',
-    authorBioEnd:
-      '. Feel free to reach out with any proposals, research ideas, or questions.',
-    emailLabel: 'Email',
-    contributingHeading: 'Contributing',
+    contributingHeading: 'Corrections',
     localContributing: 'If you find a mistake or have another way to solve a game, please write to me.',
     contributingStart:
       'If you find a mistake or have another way to solve a game, open an ',
@@ -102,9 +102,8 @@ export const UI: Record<
     copied: 'Copied',
     copyError: 'Error',
     emptyRail: 'No chapters yet',
-    emptyHome: 'Chapters are in progress and will appear here as they are written.',
-    emptyNotes: 'No chapters published yet. They will appear on this page once added.',
-    notesLead: 'All chapters compiled into one continuous reading page.',
+    emptyHome: 'The first chapter is still to come.',
+    emptyNotes: 'The first chapter is still to come.',
   },
   ru: {
     htmlLang: 'ru',
@@ -116,20 +115,20 @@ export const UI: Record<
     navHome: 'Обложка',
     navNotes: 'Конспект',
     readNotesCta: 'Открыть конспект',
-    repoLinkLabel: 'Репозиторий на GitHub',
-    aboutHeading: 'О конспекте',
     about: 'Эти заметки основаны на курсе теории игр в МФТИ. Я постарался дополнить материал лекций примерами применения теории игр, которые показались мне особенно интересными.',
     errorsNote:
       'В записях возможны ошибки, в том числе в формулах и доказательствах.',
-    authorHeading: 'Об авторе',
-    authorBioStart: 'Автор конспекта — ',
+    concertTitle: 'Бах или Стравинский?',
+    concertNote: 'Двое хотят пойти на концерт вместе. В каждой клетке сначала указан выигрыш игрока строки, затем игрока столбца.',
+    bach: 'Бах',
+    stravinsky: 'Стравинский',
+    contactInvite: 'Для вопросов и предложений —',
+    skipContent: 'К основному тексту',
+    authorHeading: 'Автор',
     authorName: 'Тимофей Карягин',
     authorBioMid: ', исследователь в ',
     brainLabName: 'BRAIn Lab',
-    authorBioEnd:
-      '. Мне можно писать по любым предложениям, вопросам и идеям сотрудничества.',
-    emailLabel: 'Почта',
-    contributingHeading: 'Дополнения',
+    contributingHeading: 'Поправки и дополнения',
     localContributing: 'Если заметили ошибку или хотите предложить другой способ решить игру, напишите мне на почту.',
     contributingStart:
       'Если заметили ошибку или хотите предложить другой способ решить игру, откройте ',
@@ -155,8 +154,7 @@ export const UI: Record<
     copied: 'Скопировано',
     copyError: 'Ошибка',
     emptyRail: 'Глав пока нет',
-    emptyHome: 'Здесь появится оглавление, когда будет готова первая глава.',
-    emptyNotes: 'Главы пока не опубликованы. Они появятся здесь по мере добавления.',
-    notesLead: 'Все главы собраны в одну непрерывную страницу для чтения.',
+    emptyHome: 'Первая глава пока не опубликована.',
+    emptyNotes: 'Первая глава пока не опубликована.',
   },
 };

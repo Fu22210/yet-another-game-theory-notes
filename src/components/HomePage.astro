@@ -94,13 +94,14 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
     <title>{t.homeTitle}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main">{t.skipContent}</a>
     <div class="spine-bar" aria-hidden="true"></div>
 
     <div class="home-wrap">
       <header class="home-topbar">
-        <a class="home-topbar-brand" href={lang === 'ru' ? homeRu : homeEn}>{t.brandTitle}</a>
+        <a class="contents-jump" href="#contents"><Icon name="book" />{t.contentsHeading}</a>
         <nav class="home-topbar-nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
-          <a href={notesHref}><Icon name="book" />{t.navNotes}</a>
+          <a href={REPO_URL ?? AUTHOR_GITHUB_URL}><Icon name="mark-github" />GitHub</a>
           <span class="lang-switch" aria-label="Language">
             {lang === 'en' ? (
               <span class="lang-current" aria-current="page">EN</span>
@@ -114,66 +115,43 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
               <a class="lang-link" href={homeRu}>RU</a>
             )}
           </span>
-          <a href={REPO_URL ?? AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
           <ThemeToggle lang={lang} />
         </nav>
       </header>
 
-      <main class="home-main">
-        <section class="cover-hero">
-          <h1 class="book-title">{t.brandTitle}</h1>
-          <p class="book-subtitle">{t.subtitle}</p>
-          <div class="cover-actions">
-            <a class="btn-primary" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>
-            <a class="btn-link playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title[lang]}><Icon name="video" />{lecturePlaylist[lang]}</a>
-            {REPO_URL && <a class="btn-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
-              <Icon name="mark-github" />{t.repoLinkLabel}
-            </a>}
-            {totalChapters > 0 && (
-              <span class="cover-stat">
-                {t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}
-              </span>
-            )}
-          </div>
-        </section>
-
-        <section class="frontmatter" aria-label={t.aboutHeading}>
-          <div class="fm-row">
-            <h2 class="fm-label">{t.aboutHeading}</h2>
-            <div class="fm-content">
-              <p>{t.about}</p>
-              <p class="fm-caveat">{t.errorsNote}</p>
+      <main class="home-main" id="main" tabindex="-1">
+        <header class="cover-hero">
+          <div class="cover-intro">
+            <h1 class="book-title">{t.brandTitle}</h1>
+            <p class="cover-description">{t.about}</p>
+            <div class="cover-actions">
+              <a class="read-link" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>
+              <a class="playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title[lang]}><Icon name="video" />{lecturePlaylist[lang]}</a>
             </div>
           </div>
 
-          <div class="fm-row">
-            <h2 class="fm-label">{t.authorHeading}</h2>
-            <div class="fm-content">
-              <p>
-                {t.authorBioStart}<a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>{t.authorBioMid}<a href={BRAINLAB_RESEARCH_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.brainLabName}</a>{t.authorBioEnd}
-              </p>
-              <p class="fm-links">
-                <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
-                <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{t.emailLabel} ({AUTHOR_EMAIL})</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="fm-row">
-            <h2 class="fm-label">{t.contributingHeading}</h2>
-            <div class="fm-content">
-              {REPO_URL ? <p>
-                {t.contributingStart}<a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer"><Icon name="issue-opened" />{t.issuesLabel}</a>{t.contributingOr}<a href={`${REPO_URL}/pulls`} target="_blank" rel="noopener noreferrer"><Icon name="git-pull-request" />{t.pullsLabel}</a>{t.contributingEnd}
-              </p> : <p>{t.localContributing} <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{AUTHOR_EMAIL}</a></p>}
-            </div>
-          </div>
-        </section>
+          <figure class="payoff-example">
+            <table aria-describedby="concert-note">
+              <caption>{t.concertTitle}</caption>
+              <thead>
+                <tr><td></td><th scope="col">{t.bach}</th><th scope="col">{t.stravinsky}</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">{t.bach}</th><td>(2, 1)</td><td>(0, 0)</td></tr>
+                <tr><th scope="row">{t.stravinsky}</th><td>(0, 0)</td><td>(1, 2)</td></tr>
+              </tbody>
+            </table>
+            <figcaption id="concert-note">{t.concertNote}</figcaption>
+          </figure>
+        </header>
 
         <section class="home-toc" id="contents" aria-label={t.contentsHeading}>
           <div class="home-toc-header">
             <h2 class="book-toc-heading">{t.contentsHeading}</h2>
             {totalChapters > 0 && (
-              <a class="home-toc-all" href={notesHref}>{t.readNotesCta}</a>
+              <span class="cover-stat">
+                {t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}
+              </span>
             )}
           </div>
           {totalChapters > 0 ? (
@@ -216,14 +194,24 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
               </div>
             ))
           ) : (
-            <p class="empty-state">{t.emptyHome}</p>
+            <p class="contents-empty">{t.emptyHome}</p>
           )}
         </section>
       </main>
 
-      <footer class="page-footer">
-        <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>
-        {REPO_URL && <a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{REPO_URL.replace('https://github.com/', '')}</a>}
+      <footer class="cover-footer">
+        <div>
+          <h2>{t.authorHeading}</h2>
+          <p><a href={AUTHOR_GITHUB_URL}><Icon name="mark-github" />{t.authorName}</a>{t.authorBioMid}<a href={BRAINLAB_RESEARCH_URL}>{t.brainLabName}</a>.</p>
+          <p>{t.contactInvite} <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{AUTHOR_EMAIL}</a></p>
+        </div>
+        <div>
+          <h2>{t.contributingHeading}</h2>
+          <p>{t.errorsNote}</p>
+          {REPO_URL ? (
+            <p>{t.contributingStart}<a href={`${REPO_URL}/issues`}><Icon name="issue-opened" />{t.issuesLabel}</a>{t.contributingOr}<a href={`${REPO_URL}/pulls`}><Icon name="git-pull-request" />{t.pullsLabel}</a>{t.contributingEnd}</p>
+          ) : <p>{t.localContributing}</p>}
+        </div>
       </footer>
     </div>
   </body>

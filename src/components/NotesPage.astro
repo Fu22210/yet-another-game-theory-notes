@@ -90,6 +90,7 @@ const notesRuHref = withBase('/ru/notes/');
     <title>{t.notesTitle}</title>
   </head>
   <body id="top">
+    <a class="skip-link" href="#main">{t.skipContent}</a>
     <div class="spine-bar" aria-hidden="true"></div>
 
     <div class="shell">
@@ -214,7 +215,7 @@ const notesRuHref = withBase('/ru/notes/');
         </div>
       </aside>
 
-      <main class="monograph">
+      <main class="monograph" id="main" tabindex="-1">
         <header class="notes-header">
           <div class="notes-header-top">
             <h1 class="notes-page-title">{t.navNotes}</h1>
@@ -223,14 +224,9 @@ const notesRuHref = withBase('/ru/notes/');
               <ThemeToggle lang={lang} />
             </div>
           </div>
-          <p class="notes-lead">
-            {t.notesLead}
-            {totalChapters > 0 && (
-              <span class="notes-lead-meta">
-                {' '}{t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}.
-              </span>
-            )}
-          </p>
+          {totalChapters > 0 && (
+            <p class="notes-lead">{t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}</p>
+          )}
         </header>
 
         {totalChapters > 0 ? (
