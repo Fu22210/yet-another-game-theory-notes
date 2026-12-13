@@ -1,0 +1,10 @@
+---
+import icons from '@primer/octicons';
+
+interface Props {
+  name: 'mark-github' | 'book' | 'mail' | 'issue-opened' | 'git-pull-request' | 'sun' | 'moon' | 'play' | 'video';
+}
+
+const { name } = Astro.props;
+---
+<Fragment set:html={icons[name].toSVG({ height: 16, fill: 'currentColor', focusable: 'false' })} />

@@ -19,7 +19,8 @@ export default defineConfig({
       rehypeScopeHeadings,
     ],
     shikiConfig: {
-      theme: 'github-light',
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
       wrap: false,
     },
   },

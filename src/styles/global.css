@@ -1,26 +1,32 @@
-/* Academic Monograph Stylesheet · Pure #ffffff White + Chestnut Brown (#75451f) */
+/* Reading palettes */
 
 :root {
+  color-scheme: light dark;
   --font-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --bg: #ffffff;
-  --ink: #141414;
-  --ink-body: #262425;
-  --ink-muted: #595557;
-  --rule: #e6e3e4;
-  --rule-strong: #262425;
-  --code-bg: #f7f6f6;
-  --code-border: #e8e5e6;
+  --bg: light-dark(#ffffff, #1c1815);
+  --ink: light-dark(#141414, #f6efe7);
+  --ink-body: light-dark(#262425, #e6dbd0);
+  --ink-muted: light-dark(#595557, #bcaea1);
+  --rule: light-dark(#e6e3e4, #443a32);
+  --rule-strong: light-dark(#262425, #b6a595);
+  --code-bg: light-dark(#f7f6f6, #27221e);
+  --code-border: light-dark(#e8e5e6, #4b4037);
 
-  /* Chestnut brown on white */
-  --accent: #75451f;
-  --accent-dark: #503017;
-  --accent-tint: #f2e7dc;
+  --accent: light-dark(#75451f, #e0ad80);
+  --accent-hover: light-dark(#503017, #f1c9a4);
+  --accent-tint: light-dark(#f2e7dc, #583d28);
+
+  --on-accent: light-dark(#ffffff, #21180f);
+  --rule-detail: light-dark(#d4ced0, #615246);
 
   --rail-w: 248px;
   --content-max: 680px;
 }
+
+html[data-theme='light'] { color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
 
 *,
 *::before,
@@ -65,15 +71,15 @@ body {
 a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(117, 69, 31, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.14s ease, text-decoration-color 0.14s ease;
 }
 
 a:hover {
-  color: var(--accent-dark);
-  text-decoration-color: var(--accent-dark);
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
 }
 
 a:focus-visible,
@@ -118,7 +124,7 @@ summary:focus-visible {
 
 .home-topbar-nav {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 20px;
   font-size: 0.88rem;
 }
@@ -133,6 +139,41 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
+.octicon {
+  flex: none;
+  vertical-align: -0.14em;
+}
+a > .octicon {
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.38em;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink-body);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+html:not([data-theme]) .theme-toggle,
+[data-theme='light'] .theme-toggle .octicon-sun,
+[data-theme='dark'] .theme-toggle .octicon-moon {
+  display: none;
+}
+
 .home-main {
   flex: 1;
   padding: 56px 0 32px;
@@ -142,8 +183,16 @@ summary:focus-visible {
   .home-main {
     padding: 36px 0 24px;
   }
+  .home-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .home-topbar-nav .theme-toggle {
+    margin-inline-start: auto;
+  }
   .home-topbar-nav {
-    gap: 12px;
+    gap: 16px;
   }
 }
 
@@ -163,7 +212,7 @@ summary:focus-visible {
   display: inline-block;
   padding: 9px 20px;
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
@@ -172,8 +221,8 @@ summary:focus-visible {
 }
 
 .btn-primary:hover {
-  background: var(--accent-dark);
-  color: #ffffff;
+  background: var(--accent-hover);
+  color: var(--on-accent);
   text-decoration: none;
 }
 
@@ -183,6 +232,11 @@ summary:focus-visible {
   color: var(--ink-muted);
   text-decoration: underline;
   text-decoration-color: var(--rule);
+}
+
+.playlist-link {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .btn-link:hover {
@@ -289,6 +343,16 @@ summary:focus-visible {
   gap: 16px;
 }
 
+.notes-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 1019px) {
+  .notes-header-actions .theme-toggle { display: none; }
+}
+
 .notes-page-title {
   margin: 0;
   font-size: clamp(1.75rem, 3.2vw, 2.2rem);
@@ -356,6 +420,15 @@ summary:focus-visible {
   gap: 16px;
 }
 
+@media (max-width: 560px) {
+  .mobile-bar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .mobile-actions .theme-toggle { margin-inline-start: auto; }
+}
+
 .mobile-brand {
   font-size: 0.95rem;
   font-weight: 600;
@@ -370,7 +443,7 @@ summary:focus-visible {
 
 .mobile-actions {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
   font-size: 0.86rem;
   flex-shrink: 0;
@@ -479,7 +552,7 @@ summary:focus-visible {
 }
 
 .lang-sep {
-  color: #c5bfc1;
+  color: var(--rule-detail);
 }
 
 .rail-title {
@@ -797,7 +870,7 @@ summary:focus-visible {
 
 .toc-leader {
   flex: 1;
-  border-bottom: 1px dotted #d4ced0;
+  border-bottom: 1px dotted var(--rule-detail);
   min-width: 24px;
   transform: translateY(-3px);
 }
@@ -967,7 +1040,7 @@ summary:focus-visible {
 }
 
 .chapter-label:hover {
-  color: var(--accent-dark);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -1069,7 +1142,7 @@ summary:focus-visible {
 .chapter-body blockquote {
   margin: 22px 0;
   padding: 2px 0 2px 18px;
-  border-left: 2px solid #d4cfd1;
+  border-left: 2px solid var(--rule-detail);
   color: var(--ink-body);
 }
 
@@ -1112,6 +1185,11 @@ summary:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.58;
+}
+
+.astro-code,
+.astro-code span[style] {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 .code-copy-btn {
@@ -1212,6 +1290,8 @@ summary:focus-visible {
 
 /* Clean Print / PDF Export */
 @media print {
+  :root, html[data-theme] { color-scheme: light; }
+  .theme-toggle,
   .spine-bar,
   .rail,
   .mobile-header,

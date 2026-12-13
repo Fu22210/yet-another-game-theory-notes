@@ -12,6 +12,7 @@
     "push": "node scripts/note.mjs push"
   },
   "dependencies": {
+    "@primer/octicons": "^19.43.0",
     "astro": "^5.16.0",
     "katex": "^0.16.21",
     "rehype-katex": "^7.0.1",
