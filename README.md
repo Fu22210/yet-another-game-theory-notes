@@ -1,6 +1,8 @@
 # Yet Another Game Theory Notes
 
-Timofey Karyagin’s bilingual notebook on strategies, payoffs and equilibria. Each edition has a cover with a table of contents and a continuous reading page. Chapters are written in Markdown. Astro builds the pages and KaTeX typesets the mathematics.
+These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to supplement the lectures with applications of game theory that I found particularly interesting.
+
+This notebook is available in English and Russian. Each edition has a cover with a table of contents and a continuous reading page. Chapters are written in Markdown. Astro builds the pages and KaTeX typesets the mathematics.
 
 ## Write a chapter
 

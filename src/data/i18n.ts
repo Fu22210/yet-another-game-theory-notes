@@ -64,7 +64,7 @@ export const UI: Record<
     readNotesCta: 'Read the notes',
     repoLinkLabel: 'View repository',
     aboutHeading: 'About',
-    about: 'How should a player choose a strategy when the payoff also depends on what others do? I keep these notes to work through questions like this, from writing down a payoff matrix to finding a Nash equilibrium.',
+    about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to supplement the lectures with applications of game theory that I found particularly interesting.',
     errorsNote:
       'These are living study notes, so typos, rough derivations, and mistakes are possible. Please treat proofs and formulas critically.',
     authorHeading: 'Author',
@@ -111,7 +111,7 @@ export const UI: Record<
     readNotesCta: 'Открыть конспект',
     repoLinkLabel: 'Репозиторий на GitHub',
     aboutHeading: 'О конспекте',
-    about: 'Как игроку выбрать стратегию, если его выигрыш зависит и от чужих решений? В этом конспекте я разбираю такие вопросы на примерах игр и записываю, как составить матрицу выигрышей и найти равновесие Нэша.',
+    about: 'Эти заметки основаны на курсе теории игр в МФТИ. Я постарался дополнить материал лекций примерами применения теории игр, которые показались мне особенно интересными.',
     errorsNote:
       'В записях возможны ошибки, в том числе в формулах и доказательствах.',
     authorHeading: 'Об авторе',
