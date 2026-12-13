@@ -24,15 +24,17 @@ export const UI: Record<
     navHome: string;
     navNotes: string;
     readNotesCta: string;
+    repoLinkLabel: string;
     aboutHeading: string;
     about: string;
     errorsNote: string;
     authorHeading: string;
+    authorBioStart: string;
     authorName: string;
     authorBioMid: string;
     brainLabName: string;
-    contactInvite: string;
-    skipContent: string;
+    authorBioEnd: string;
+    emailLabel: string;
     contributingHeading: string;
     localContributing: string;
     contributingStart: string;
@@ -54,6 +56,7 @@ export const UI: Record<
     emptyRail: string;
     emptyHome: string;
     emptyNotes: string;
+    notesLead: string;
   }
 > = {
   en: {
@@ -66,16 +69,19 @@ export const UI: Record<
     navHome: 'Overview',
     navNotes: 'Notes',
     readNotesCta: 'Read the notes',
+    repoLinkLabel: 'View repository',
     aboutHeading: 'About',
-    about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to add examples of game theory in practice that I found especially interesting.',
+    about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to supplement the lectures with applications of game theory that I found particularly interesting.',
     errorsNote:
-      'There may be mistakes in the notes, including in the formulas and proofs.',
-    contactInvite: 'For questions or suggestions, write to',
-    skipContent: 'Skip to content',
+      'These are living study notes, so typos, rough derivations, and mistakes are possible. Please treat proofs and formulas critically.',
     authorHeading: 'Author',
+    authorBioStart: 'Written by ',
     authorName: 'Timofey Karyagin',
-    authorBioMid: ', a researcher at ',
+    authorBioMid: ', researcher at ',
     brainLabName: 'BRAIn Lab',
+    authorBioEnd:
+      '. Feel free to reach out with any proposals, research ideas, or questions.',
+    emailLabel: 'Email',
     contributingHeading: 'Contributing',
     localContributing: 'If you find a mistake or have another way to solve a game, please write to me.',
     contributingStart:
@@ -96,8 +102,9 @@ export const UI: Record<
     copied: 'Copied',
     copyError: 'Error',
     emptyRail: 'No chapters yet',
-    emptyHome: 'No chapters published yet.',
-    emptyNotes: 'No chapters published yet.',
+    emptyHome: 'Chapters are in progress and will appear here as they are written.',
+    emptyNotes: 'No chapters published yet. They will appear on this page once added.',
+    notesLead: 'All chapters compiled into one continuous reading page.',
   },
   ru: {
     htmlLang: 'ru',
@@ -109,16 +116,19 @@ export const UI: Record<
     navHome: 'Обложка',
     navNotes: 'Конспект',
     readNotesCta: 'Открыть конспект',
+    repoLinkLabel: 'Репозиторий на GitHub',
     aboutHeading: 'О конспекте',
-    about: 'В основе этих заметок — курс теории игр в МФТИ. Я постарался дополнить лекции примерами применения теории игр, которые мне особенно интересны.',
+    about: 'Эти заметки основаны на курсе теории игр в МФТИ. Я постарался дополнить материал лекций примерами применения теории игр, которые показались мне особенно интересными.',
     errorsNote:
-      'В формулах и доказательствах возможны ошибки.',
-    contactInvite: 'Для вопросов и предложений —',
-    skipContent: 'К основному тексту',
+      'В записях возможны ошибки, в том числе в формулах и доказательствах.',
     authorHeading: 'Об авторе',
+    authorBioStart: 'Автор конспекта — ',
     authorName: 'Тимофей Карягин',
     authorBioMid: ', исследователь в ',
     brainLabName: 'BRAIn Lab',
+    authorBioEnd:
+      '. Мне можно писать по любым предложениям, вопросам и идеям сотрудничества.',
+    emailLabel: 'Почта',
     contributingHeading: 'Дополнения',
     localContributing: 'Если заметили ошибку или хотите предложить другой способ решить игру, напишите мне на почту.',
     contributingStart:
@@ -145,7 +155,8 @@ export const UI: Record<
     copied: 'Скопировано',
     copyError: 'Ошибка',
     emptyRail: 'Глав пока нет',
-    emptyHome: 'Глав пока нет.',
-    emptyNotes: 'Первая глава пока не опубликована.',
+    emptyHome: 'Здесь появится оглавление, когда будет готова первая глава.',
+    emptyNotes: 'Главы пока не опубликованы. Они появятся здесь по мере добавления.',
+    notesLead: 'Все главы собраны в одну непрерывную страницу для чтения.',
   },
 };

@@ -94,7 +94,6 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
     <title>{t.homeTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">{t.skipContent}</a>
     <div class="spine-bar" aria-hidden="true"></div>
 
     <div class="home-wrap">
@@ -120,13 +119,16 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
         </nav>
       </header>
 
-      <main class="home-main" id="main" tabindex="-1">
+      <main class="home-main">
         <section class="cover-hero">
           <h1 class="book-title">{t.brandTitle}</h1>
           <p class="book-subtitle">{t.subtitle}</p>
           <div class="cover-actions">
             <a class="btn-primary" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>
             <a class="btn-link playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title[lang]}><Icon name="video" />{lecturePlaylist[lang]}</a>
+            {REPO_URL && <a class="btn-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+              <Icon name="mark-github" />{t.repoLinkLabel}
+            </a>}
             {totalChapters > 0 && (
               <span class="cover-stat">
                 {t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}
@@ -148,10 +150,11 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
             <h2 class="fm-label">{t.authorHeading}</h2>
             <div class="fm-content">
               <p>
-                <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>{t.authorBioMid}<a href={BRAINLAB_RESEARCH_URL} target="_blank" rel="noopener noreferrer">{t.brainLabName}</a>.
+                {t.authorBioStart}<a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>{t.authorBioMid}<a href={BRAINLAB_RESEARCH_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.brainLabName}</a>{t.authorBioEnd}
               </p>
-              <p class="contact-line">
-                {t.contactInvite} <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{AUTHOR_EMAIL}</a>
+              <p class="fm-links">
+                <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
+                <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{t.emailLabel} ({AUTHOR_EMAIL})</a>
               </p>
             </div>
           </div>
@@ -218,6 +221,10 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
         </section>
       </main>
 
+      <footer class="page-footer">
+        <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>
+        {REPO_URL && <a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{REPO_URL.replace('https://github.com/', '')}</a>}
+      </footer>
     </div>
   </body>
 </html>

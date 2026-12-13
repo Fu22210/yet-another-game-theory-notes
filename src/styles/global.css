@@ -92,17 +92,6 @@ summary:focus-visible {
 /* ==========================================================================
    Dedicated Landing / Cover Page (Separate from Continuous Notes View)
    ========================================================================== */
-.skip-link {
-  position: fixed;
-  top: 8px;
-  left: 16px;
-  z-index: 60;
-  padding: 6px 12px;
-  background: var(--bg);
-  transform: translateY(-160%);
-}
-.skip-link:focus { transform: none; }
-
 .home-wrap {
   max-width: 780px;
   margin: 0 auto;
@@ -307,12 +296,11 @@ html:not([data-theme]) .theme-toggle,
   font-size: 0.88rem !important;
 }
 
-.fm-content .contact-line { font-size: 0.88rem; }
-.contact-line a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  a { transition: none; }
+.fm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.88rem !important;
 }
 
 .home-toc {
@@ -326,8 +314,6 @@ html:not([data-theme]) .theme-toggle,
   gap: 16px;
   margin-bottom: 16px;
 }
-
-.home-toc .empty-state { border: 0; padding: 0; }
 
 .home-toc-header .book-toc-heading {
   margin: 0;
@@ -1306,7 +1292,6 @@ html:not([data-theme]) .theme-toggle,
 @media print {
   :root, html[data-theme] { color-scheme: light; }
   .theme-toggle,
-  .skip-link,
   .spine-bar,
   .rail,
   .mobile-header,
