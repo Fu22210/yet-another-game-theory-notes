@@ -1,0 +1,380 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { AUTHOR_GITHUB_URL, REPO_URL, UI } from '../data/i18n';
+import {
+  chapterSlug,
+  formatDate,
+  getLangNotes,
+  groupChaptersByPart,
+  withBase,
+  type Lang,
+} from '../utils/notes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const allEntries = await getCollection('notes');
+const langNotes = getLangNotes(allEntries, lang);
+const translations = new Set(getLangNotes(allEntries, lang === 'en' ? 'ru' : 'en').map((entry) => chapterSlug(entry.id)));
+
+const rendered = await Promise.all(
+  langNotes.map(async (entry) => {
+    const { Content, headings } = await render(entry);
+    const slug = chapterSlug(entry.id);
+    return {
+      entry,
+      slug,
+      Content,
+      dateStr: formatDate(entry.data.date, lang),
+      rawH2s: headings.filter((h) => h.depth === 2),
+      editUrl: `${REPO_URL}/blob/main/notes/${lang}/${slug}.md`,
+    };
+  })
+);
+
+const { hasParts, groups: rawGroups } = groupChaptersByPart(rendered, lang);
+
+let runningNum = 0;
+const groups = rawGroups.map((group) => ({
+  ...group,
+  items: group.items.map((item) => {
+    runningNum += 1;
+    const num = runningNum;
+    return {
+      ...item,
+      num,
+      sections: item.rawH2s.map((h, sIdx) => ({
+        id: h.slug,
+        text: h.text,
+        label: `${num}.${sIdx + 1}`,
+      })),
+    };
+  }),
+}));
+
+const totalChapters = runningNum;
+
+const latestDate = langNotes
+  .map((n) => n.data.date)
+  .filter((d): d is Date => Boolean(d))
+  .sort((a, b) => b.getTime() - a.getTime())[0];
+
+const latestDateStr = formatDate(latestDate, lang);
+const homeHref = withBase(lang === 'ru' ? '/ru/' : '/');
+const notesEnHref = withBase('/notes/');
+const notesRuHref = withBase('/ru/notes/');
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={t.metaDesc} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>{t.notesTitle}</title>
+  </head>
+  <body id="top">
+    <div class="spine-bar" aria-hidden="true"></div>
+
+    <div class="shell">
+      <header class="mobile-header">
+        <div class="mobile-bar-row">
+          <a class="mobile-brand" href={homeHref}>{t.brandTitle}</a>
+          <div class="mobile-actions">
+            <a href={homeHref}>{t.navHome}</a>
+            <span class="lang-switch" aria-label="Language">
+              {lang === 'en' ? (
+                <span class="lang-current" aria-current="page">EN</span>
+              ) : (
+                <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
+              )}
+              <span class="lang-sep" aria-hidden="true">/</span>
+              {lang === 'ru' ? (
+                <span class="lang-current" aria-current="page">RU</span>
+              ) : (
+                <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
+              )}
+            </span>
+          </div>
+        </div>
+        {totalChapters > 0 && (
+          <details class="mobile-drawer">
+            <summary>{t.chaptersDrawer(totalChapters)}</summary>
+            {groups.map((group) => (
+              <div class="mobile-drawer-part">
+                {hasParts && group.roman && group.title && (
+                  <p class="mobile-drawer-part-title">
+                    {group.roman}. {group.title}
+                  </p>
+                )}
+                <ol class="mobile-drawer-list">
+                  {group.items.map((ch) => (
+                    <li>
+                      <a href={`#${ch.slug}`}>
+                        {ch.num}. {ch.entry.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </details>
+        )}
+      </header>
+
+      <aside class="rail" aria-label={t.contentsHeading}>
+        <div class="rail-header-row">
+          <div>
+            <a class="rail-title" href={homeHref}>{t.brandTitle}</a>
+            <p class="rail-course">{t.subtitle}</p>
+          </div>
+          <nav class="lang-switch" aria-label="Language">
+            {lang === 'en' ? (
+              <span class="lang-current" aria-current="page">EN</span>
+            ) : (
+              <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
+            )}
+            <span class="lang-sep" aria-hidden="true">/</span>
+            {lang === 'ru' ? (
+              <span class="lang-current" aria-current="page">RU</span>
+            ) : (
+              <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
+            )}
+          </nav>
+        </div>
+
+        <nav class="rail-nav" aria-label={t.contentsHeading}>
+          <p class="rail-heading">{t.contentsHeading}</p>
+          {totalChapters > 0 ? (
+            groups.map((group) => (
+              <div class="rail-part">
+                {hasParts && group.roman && group.title && (
+                  <a class="rail-part-link" href={`#part-${group.key}`}>
+                    {group.roman}. {group.title}
+                  </a>
+                )}
+                <ol class="rail-chapters">
+                  {group.items.map((ch) => (
+                    <li class="rail-chapter-item">
+                      <a
+                        class="rail-chapter-link"
+                        href={`#${ch.slug}`}
+                        data-nav-chapter={ch.slug}
+                      >
+                        <span class="rail-ch-num">{ch.num}.</span>
+                        <span>{ch.entry.data.title}</span>
+                      </a>
+                      {ch.sections.length > 0 && (
+                        <ol class="rail-sections">
+                          {ch.sections.map((sec) => (
+                            <li>
+                              <a
+                                class="rail-sec-link"
+                                href={`#${sec.id}`}
+                                data-nav-section={sec.id}
+                              >
+                                {sec.label} {sec.text}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          ) : (
+            <p class="rail-empty">{t.emptyRail}</p>
+          )}
+        </nav>
+
+        <div class="rail-footer">
+          <a href={homeHref}>{t.navHome}</a>
+          <a href="#top">{t.top}</a>
+          <button type="button" id="print-btn">{t.printPdf}</button>
+          <a href={REPO_URL ?? AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </aside>
+
+      <main class="monograph">
+        <header class="notes-header">
+          <div class="notes-header-top">
+            <h1 class="notes-page-title">{t.navNotes}</h1>
+            <a class="notes-back-link" href={homeHref}>{t.navHome}</a>
+          </div>
+          <p class="notes-lead">
+            {t.notesLead}
+            {totalChapters > 0 && (
+              <span class="notes-lead-meta">
+                {' '}{t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}.
+              </span>
+            )}
+          </p>
+        </header>
+
+        {totalChapters > 0 ? (
+          groups.map((group) => (
+            <section
+              class:list={['part-section', hasParts && 'part-section--grouped']}
+              id={hasParts ? `part-${group.key}` : undefined}
+            >
+              {hasParts && group.roman && group.title && (
+                <header class="part-divider">
+                  <span class="part-divider-num">{t.partLabel(group.roman)}</span>
+                  <h2 class="part-divider-title">{group.title}</h2>
+                </header>
+              )}
+
+              {group.items.map((ch) => (
+                <article class="chapter" id={ch.slug} data-chapter-num={ch.num} data-translated={translations.has(ch.slug) ? 'yes' : undefined}>
+                  <header class="chapter-header">
+                    <div class="chapter-kicker-row">
+                      <a class="chapter-label" href={`#${ch.slug}`}>
+                        {t.chapterLabel(ch.num)}
+                      </a>
+                      <div class="chapter-links">
+                        {ch.dateStr && <span>{ch.dateStr}</span>}
+                        {REPO_URL && <a
+                          class="chapter-edit-link"
+                          href={ch.editUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          notes/{lang}/{ch.slug}.md
+                        </a>}
+                      </div>
+                    </div>
+                    <h2 class="chapter-title">{ch.entry.data.title}</h2>
+                    {ch.entry.data.summary && (
+                      <p class="chapter-summary">{ch.entry.data.summary}</p>
+                    )}
+                  </header>
+
+                  <div class="chapter-body">
+                    <ch.Content />
+                  </div>
+                </article>
+              ))}
+            </section>
+          ))
+        ) : (
+          <p class="empty-state">{t.emptyNotes}</p>
+        )}
+
+        <footer class="page-footer">
+          <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer">{t.authorName}</a>
+          {REPO_URL && <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            {REPO_URL.replace('https://github.com/', '')}
+          </a>}
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline define:vars={{ copyLabel: t.copy, copiedLabel: t.copied, errLabel: t.copyError }}>
+      (() => {
+        document.querySelectorAll('.chapter').forEach((chapterEl) => {
+          const chNum = chapterEl.getAttribute('data-chapter-num') || '1';
+          chapterEl.querySelectorAll('.chapter-body h2').forEach((h2, idx) => {
+            h2.setAttribute('data-sec-prefix', `${chNum}.${idx + 1}`);
+          });
+        });
+
+        document.getElementById('print-btn')?.addEventListener('click', () => {
+          window.print();
+        });
+
+        const drawer = document.querySelector('.mobile-drawer');
+        drawer?.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => drawer.removeAttribute('open'));
+        });
+
+        document.querySelectorAll('.chapter-body pre').forEach((pre) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-copy-btn';
+          btn.textContent = copyLabel;
+          btn.addEventListener('click', async () => {
+            const text = pre.querySelector('code')?.innerText ?? pre.innerText;
+            try {
+              await navigator.clipboard.writeText(text);
+              btn.textContent = copiedLabel;
+              setTimeout(() => {
+                btn.textContent = copyLabel;
+              }, 1200);
+            } catch {
+              btn.textContent = errLabel;
+            }
+          });
+          pre.appendChild(btn);
+        });
+
+        const chapterEls = Array.from(document.querySelectorAll('.chapter'));
+        const chapterLinks = Array.from(document.querySelectorAll('[data-nav-chapter]'));
+        const sectionLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+        const sectionEls = sectionLinks
+          .map((a) => document.getElementById(a.getAttribute('data-nav-section') || ''))
+          .filter(Boolean);
+
+        let currentActiveChapter = '';
+
+        const updateActive = () => {
+          let activeChapter = '';
+          for (const el of chapterEls) {
+            if (el.getBoundingClientRect().top <= 160) {
+              activeChapter = el.id;
+            } else {
+              break;
+            }
+          }
+          currentActiveChapter = activeChapter;
+          const highlightChapter = activeChapter || chapterEls[0]?.id || '';
+          chapterLinks.forEach((a) => {
+            a.classList.toggle('is-active', a.getAttribute('data-nav-chapter') === highlightChapter);
+          });
+
+          let activeSec = '';
+          for (const el of sectionEls) {
+            if (el.getBoundingClientRect().top <= 160) {
+              activeSec = el.id;
+            } else {
+              break;
+            }
+          }
+          if (activeSec && !activeSec.startsWith(`${highlightChapter}--`)) {
+            activeSec = '';
+          }
+          sectionLinks.forEach((a) => {
+            a.classList.toggle('is-active', a.getAttribute('data-nav-section') === activeSec);
+          });
+        };
+
+        document.querySelectorAll('[data-lang-switch]').forEach((link) => {
+          const editionUrl = link.href;
+          const syncDestination = () => {
+            const fragment = document.getElementById(window.location.hash.slice(1));
+            const chapter = document.getElementById(currentActiveChapter) || fragment?.closest('.chapter');
+            link.href = chapter?.hasAttribute('data-translated') ? `${editionUrl}#${chapter.id}` : editionUrl;
+          };
+          link.addEventListener('focus', syncDestination);
+          link.addEventListener('click', syncDestination);
+        });
+
+        window.addEventListener('scroll', updateActive, { passive: true });
+        updateActive();
+      })();
+    </script>
+  </body>
+</html>

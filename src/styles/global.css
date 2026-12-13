@@ -1,0 +1,1237 @@
+/* Academic Monograph Stylesheet · Pure #ffffff White + Deep Burgundy (#6b1d2f) */
+
+:root {
+  --font-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg: #ffffff;
+  --ink: #141414;
+  --ink-body: #262425;
+  --ink-muted: #595557;
+  --rule: #e6e3e4;
+  --rule-strong: #262425;
+  --code-bg: #f7f6f6;
+  --code-border: #e8e5e6;
+
+  /* Deep scholarly burgundy (WCAG AAA 10.7:1 on #ffffff) */
+  --burgundy: #6b1d2f;
+  --burgundy-dark: #4a111f;
+  --burgundy-tint: #f4e3e7;
+
+  --rail-w: 248px;
+  --content-max: 680px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-body);
+  min-height: 100vh;
+}
+
+/* Top cloth-bound book-spine bar: the one signature frame detail */
+.spine-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--burgundy);
+  z-index: 40;
+}
+
+::selection {
+  background: var(--burgundy-tint);
+  color: var(--ink);
+}
+
+a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-color: rgba(107, 29, 47, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+a:hover {
+  color: var(--burgundy-dark);
+  text-decoration-color: var(--burgundy-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Dedicated Landing / Cover Page (Separate from Continuous Notes View)
+   ========================================================================== */
+.home-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 5px 24px 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-topbar-brand {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-topbar-brand:hover {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.home-topbar-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-size: 0.88rem;
+}
+
+.home-topbar-nav > a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.home-topbar-nav > a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.home-main {
+  flex: 1;
+  padding: 56px 0 32px;
+}
+
+@media (max-width: 560px) {
+  .home-main {
+    padding: 36px 0 24px;
+  }
+  .home-topbar-nav {
+    gap: 12px;
+  }
+}
+
+.cover-hero {
+  padding-bottom: 36px;
+}
+
+.cover-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 9px 20px;
+  background: var(--burgundy);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color 0.14s ease;
+}
+
+.btn-primary:hover {
+  background: var(--burgundy-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+
+.btn-link:hover {
+  color: var(--burgundy);
+  text-decoration-color: var(--burgundy);
+}
+
+.cover-stat {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Structured Academic Frontmatter Rows (About / Author / Contributing) */
+.frontmatter {
+  border-top: 1px solid var(--rule);
+}
+
+.fm-row {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 8px 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+@media (max-width: 620px) {
+  .fm-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px 0;
+  }
+}
+
+.fm-label {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fm-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.66;
+  color: var(--ink-body);
+  text-wrap: pretty;
+}
+
+.fm-content p + p {
+  margin-top: 10px;
+}
+
+.fm-caveat {
+  color: var(--ink-muted) !important;
+  font-size: 0.88rem !important;
+}
+
+.fm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.88rem !important;
+}
+
+.home-toc {
+  margin-top: 44px;
+}
+
+.home-toc-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.home-toc-header .book-toc-heading {
+  margin: 0;
+}
+
+.home-toc-all {
+  font-size: 0.84rem;
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.home-toc-all:hover {
+  text-decoration: underline;
+}
+
+/* Compact Header on Dedicated Notes Page */
+.notes-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+
+.notes-header-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.notes-page-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.notes-back-link {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.notes-back-link:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.notes-lead {
+  margin: 8px 0 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.notes-lead-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Page Shell: Quiet White Left Contents Rail + Reading Column
+   ========================================================================== */
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 5px 24px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1020px) {
+  .shell {
+    padding: 5px 40px 0;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+}
+
+/* Mobile Header */
+.mobile-header {
+  position: sticky;
+  top: 5px;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0 12px;
+}
+
+.mobile-bar-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mobile-brand {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mobile-brand:hover {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.mobile-actions {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 0.86rem;
+  flex-shrink: 0;
+}
+
+.mobile-actions a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mobile-actions a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.mobile-drawer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+}
+
+.mobile-drawer summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mobile-drawer-list {
+  list-style: none;
+  margin: 10px 0 4px;
+  padding: 0;
+}
+
+.mobile-drawer-list li {
+  margin: 6px 0;
+}
+
+.mobile-drawer-list a {
+  color: var(--ink-body);
+  text-decoration: none;
+}
+
+.mobile-drawer-list a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+@media (min-width: 1020px) {
+  .mobile-header {
+    display: none;
+  }
+}
+
+/* Desktop Left Navigation Rail */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1020px) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 5px;
+    height: calc(100vh - 5px);
+    padding: 48px 24px 32px 0;
+    border-right: 1px solid var(--rule);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.rail-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.lang-current {
+  font-weight: 600;
+  color: var(--burgundy);
+  border-bottom: 1.5px solid var(--burgundy);
+  padding-bottom: 1px;
+}
+
+.lang-link {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lang-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.lang-sep {
+  color: #c5bfc1;
+}
+
+.rail-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.rail-title:hover {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.rail-course {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.rail-nav {
+  margin-top: 32px;
+  flex: 1;
+}
+
+.rail-heading {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.rail-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.rail-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-chapter-item + .rail-chapter-item {
+  margin-top: 16px;
+}
+
+.rail-chapter-link {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px;
+  padding: 3px 0 3px 10px;
+  margin-left: -10px;
+  border-left: 2px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rail-chapter-link:hover {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.rail-chapter-link.is-active {
+  border-left-color: var(--burgundy);
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.rail-ch-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.rail-chapter-link.is-active .rail-ch-num {
+  color: var(--burgundy);
+}
+
+.rail-sections {
+  list-style: none;
+  margin: 6px 0 0 26px;
+  padding: 0;
+}
+
+.rail-sections li {
+  margin: 4px 0;
+}
+
+.rail-sec-link {
+  display: block;
+  padding: 2px 0 2px 8px;
+  margin-left: -8px;
+  border-left: 1.5px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.rail-sec-link:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rail-sec-link.is-active {
+  border-left-color: var(--burgundy);
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+.rail-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.79rem;
+}
+
+.rail-footer a,
+.rail-footer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rail-footer a:hover,
+.rail-footer button:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Main Monograph Column
+   ========================================================================== */
+.monograph {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 28px 0 72px;
+}
+
+@media (min-width: 1020px) {
+  .monograph {
+    padding: 48px 0 96px;
+  }
+}
+
+/* Academic Title Block */
+.book-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+
+.book-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.book-subtitle {
+  margin: 8px 0 0;
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--burgundy);
+}
+
+.book-abstract {
+  margin: 20px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.book-meta {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-meta-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+@media (max-width: 520px) {
+  .book-meta-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-meta dt {
+  color: var(--ink-muted);
+}
+
+.book-meta dd {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.book-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.book-meta-links a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+}
+
+.book-meta-links a:hover {
+  color: var(--burgundy);
+  text-decoration-color: var(--burgundy);
+}
+
+.book-meta-links a.author-name {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.book-meta-links a.author-name:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+/* Classical Book Table of Contents with Dotted Leaders */
+.book-toc {
+  margin-bottom: 64px;
+}
+
+.book-toc-heading {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-chapter {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.toc-chapter:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc-chapter-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.toc-chapter-num {
+  flex-shrink: 0;
+  width: 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--burgundy);
+}
+
+.toc-chapter-link {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-chapter-link:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.toc-leader {
+  flex: 1;
+  border-bottom: 1px dotted #d4ced0;
+  min-width: 24px;
+  transform: translateY(-3px);
+}
+
+.toc-date {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.toc-sublist {
+  list-style: none;
+  margin: 8px 0 2px 34px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 0.84rem;
+}
+
+.toc-sublist a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.toc-sublist a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.toc-subnum {
+  font-variant-numeric: tabular-nums;
+  color: var(--burgundy);
+  margin-right: 4px;
+}
+
+@media (max-width: 560px) {
+  .toc-leader,
+  .toc-date {
+    display: none;
+  }
+}
+
+.toc-part + .toc-part {
+  margin-top: 32px;
+}
+
+.toc-part-heading {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.toc-part-roman {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.toc-part-title {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-part-title:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.rail-part + .rail-part {
+  margin-top: 22px;
+}
+
+.rail-part-link {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.rail-part-link:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.mobile-drawer-part + .mobile-drawer-part {
+  margin-top: 12px;
+}
+
+.mobile-drawer-part-title {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.part-section + .part-section {
+  margin-top: 88px;
+}
+
+.part-divider {
+  scroll-margin-top: 28px;
+  padding: 20px 0 18px;
+  border-top: 1.5px solid var(--rule-strong);
+  margin-bottom: 28px;
+}
+
+.part-divider-num {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin-bottom: 4px;
+}
+
+.part-divider-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.part-section--grouped .part-divider + .chapter {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ==========================================================================
+   Chapters: Dignified University-Press Openers (No Giant 01 / Bar Cliché)
+   ========================================================================== */
+.chapter {
+  scroll-margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.chapter + .chapter {
+  margin-top: 80px;
+}
+
+.chapter-header {
+  margin-bottom: 32px;
+}
+
+.chapter-kicker-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.chapter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-label:hover {
+  color: var(--burgundy-dark);
+  text-decoration: underline;
+}
+
+.chapter-links {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.chapter-links a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+.chapter-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.chapter-summary {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+/* Chapter Prose */
+.chapter-body > *:first-child {
+  margin-top: 0;
+}
+
+.chapter-body h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 40px 0 12px;
+  scroll-margin-top: 28px;
+  text-wrap: balance;
+}
+
+.chapter-body h2::before {
+  content: attr(data-sec-prefix);
+  color: var(--burgundy);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+
+.chapter-body h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+  margin: 28px 0 8px;
+  scroll-margin-top: 28px;
+}
+
+.chapter-body p {
+  margin: 14px 0;
+  text-wrap: pretty;
+}
+
+.chapter-body ul,
+.chapter-body ol {
+  margin: 12px 0 16px;
+  padding-left: 22px;
+}
+
+.chapter-body li {
+  margin: 6px 0;
+}
+
+.chapter-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chapter-body hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 32px 0;
+}
+
+.chapter-body blockquote {
+  margin: 22px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid #d4cfd1;
+  color: var(--ink-body);
+}
+
+.chapter-body blockquote p {
+  margin: 8px 0;
+}
+
+/* Floating Unboxed KaTeX */
+.chapter-body .katex {
+  font-size: 1.05em;
+  color: var(--ink);
+}
+
+.chapter-body .katex-display {
+  margin: 24px 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Code Blocks */
+.chapter-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--ink);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 2px;
+  padding: 1px 5px;
+}
+
+.chapter-body pre {
+  position: relative;
+  margin: 22px 0;
+  padding: 16px 18px;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--code-border);
+  border-radius: 2px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.58;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border: 1px solid var(--code-border);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--ink-muted);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.chapter-body pre:hover .code-copy-btn,
+.code-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+/* Academic Booktabs Tables */
+.chapter-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .chapter-body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.chapter-body thead tr {
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.chapter-body tbody tr:last-child {
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+.chapter-body tbody tr + tr {
+  border-top: 1px solid var(--rule);
+}
+
+.chapter-body th,
+.chapter-body td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chapter-body th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chapter-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+}
+
+/* Colophon Footer */
+.page-footer {
+  margin-top: 80px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.page-footer a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  color: var(--burgundy);
+  text-decoration: underline;
+}
+
+/* Clean Print / PDF Export */
+@media print {
+  .spine-bar,
+  .rail,
+  .mobile-header,
+  .code-copy-btn,
+  .chapter-edit-link {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+  .monograph {
+    max-width: 100%;
+    padding: 0;
+  }
+  .chapter {
+    break-before: page;
+  }
+  .chapter:first-of-type {
+    break-before: auto;
+  }
+}
