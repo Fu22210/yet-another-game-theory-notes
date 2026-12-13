@@ -24,18 +24,15 @@ export const UI: Record<
     navHome: string;
     navNotes: string;
     readNotesCta: string;
+    aboutHeading: string;
     about: string;
     errorsNote: string;
-    concertTitle: string;
-    concertNote: string;
-    bach: string;
-    stravinsky: string;
-    contactInvite: string;
-    skipContent: string;
     authorHeading: string;
     authorName: string;
     authorBioMid: string;
     brainLabName: string;
+    contactInvite: string;
+    skipContent: string;
     contributingHeading: string;
     localContributing: string;
     contributingStart: string;
@@ -69,20 +66,17 @@ export const UI: Record<
     navHome: 'Overview',
     navNotes: 'Notes',
     readNotesCta: 'Read the notes',
-    about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to supplement the lectures with applications of game theory that I found particularly interesting.',
+    aboutHeading: 'About',
+    about: 'These notes are based on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I’ve tried to add examples of game theory in practice that I found especially interesting.',
     errorsNote:
       'There may be mistakes in the notes, including in the formulas and proofs.',
-    concertTitle: 'Bach or Stravinsky?',
-    concertNote: 'Two friends want to attend the same concert. Each cell gives the payoff to the row player first, then the column player.',
-    bach: 'Bach',
-    stravinsky: 'Stravinsky',
     contactInvite: 'For questions or suggestions, write to',
     skipContent: 'Skip to content',
     authorHeading: 'Author',
     authorName: 'Timofey Karyagin',
     authorBioMid: ', a researcher at ',
     brainLabName: 'BRAIn Lab',
-    contributingHeading: 'Corrections',
+    contributingHeading: 'Contributing',
     localContributing: 'If you find a mistake or have another way to solve a game, please write to me.',
     contributingStart:
       'If you find a mistake or have another way to solve a game, open an ',
@@ -102,8 +96,8 @@ export const UI: Record<
     copied: 'Copied',
     copyError: 'Error',
     emptyRail: 'No chapters yet',
-    emptyHome: 'The first chapter is still to come.',
-    emptyNotes: 'The first chapter is still to come.',
+    emptyHome: 'No chapters published yet.',
+    emptyNotes: 'No chapters published yet.',
   },
   ru: {
     htmlLang: 'ru',
@@ -115,20 +109,17 @@ export const UI: Record<
     navHome: 'Обложка',
     navNotes: 'Конспект',
     readNotesCta: 'Открыть конспект',
-    about: 'Эти заметки основаны на курсе теории игр в МФТИ. Я постарался дополнить материал лекций примерами применения теории игр, которые показались мне особенно интересными.',
+    aboutHeading: 'О конспекте',
+    about: 'В основе этих заметок — курс теории игр в МФТИ. Я постарался дополнить лекции примерами применения теории игр, которые мне особенно интересны.',
     errorsNote:
-      'В записях возможны ошибки, в том числе в формулах и доказательствах.',
-    concertTitle: 'Бах или Стравинский?',
-    concertNote: 'Двое хотят пойти на концерт вместе. В каждой клетке сначала указан выигрыш игрока строки, затем игрока столбца.',
-    bach: 'Бах',
-    stravinsky: 'Стравинский',
+      'В формулах и доказательствах возможны ошибки.',
     contactInvite: 'Для вопросов и предложений —',
     skipContent: 'К основному тексту',
-    authorHeading: 'Автор',
+    authorHeading: 'Об авторе',
     authorName: 'Тимофей Карягин',
     authorBioMid: ', исследователь в ',
     brainLabName: 'BRAIn Lab',
-    contributingHeading: 'Поправки и дополнения',
+    contributingHeading: 'Дополнения',
     localContributing: 'Если заметили ошибку или хотите предложить другой способ решить игру, напишите мне на почту.',
     contributingStart:
       'Если заметили ошибку или хотите предложить другой способ решить игру, откройте ',
@@ -154,7 +145,7 @@ export const UI: Record<
     copied: 'Скопировано',
     copyError: 'Ошибка',
     emptyRail: 'Глав пока нет',
-    emptyHome: 'Первая глава пока не опубликована.',
+    emptyHome: 'Глав пока нет.',
     emptyNotes: 'Первая глава пока не опубликована.',
   },
 };

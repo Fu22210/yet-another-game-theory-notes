@@ -13,9 +13,7 @@ Visual contract for `Fu22210/yet-another-game-theory-notes` (academic single-pag
 
 Dark mode uses warm ivory text (`#e6dbd0`) and a lighter chestnut accent (`#e0ad80`). The reader can switch themes on the cover and in the notes. Print uses the light palette.
 
-## Cover and reader
-
-The cover pairs a single title and course introduction with a small payoff matrix. Keep one link to the full lecture playlist beside the reading link. Contents come next, followed by author contact and corrections. In the reader, the headings and contents rail carry the hierarchy. Use numbers for actual parts, chapters, sections and payoffs.
+The cover uses a single column with the title, reading button, course playlist, author information and contents. Keep examples and payoff tables in the chapters.
 
 ## Typography
 - **Primary face:** `Libre Franklin` (weights 400, 500, 600) — strict neo-grotesque for headings, UI, and prose.
