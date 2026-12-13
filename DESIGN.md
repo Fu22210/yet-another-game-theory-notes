@@ -14,7 +14,7 @@ Visual contract for `Fu22210/yet-another-game-theory-notes` (academic single-pag
 Dark mode uses warm ivory text (`#e6dbd0`) and a lighter chestnut accent (`#e0ad80`). The reader can switch themes on the cover and in the notes. Print uses the light palette.
 
 ## Typography
-- **Primary face:** `Libre Franklin` (weights 400, 500, 600) — strict neo-grotesque for headings, UI, and prose.
+- **Primary face:** `Golos Text`, served locally in Latin and Cyrillic. Use 400 for text, 500 for controls and 600 for headings.
 - **Code face:** `IBM Plex Mono` (weights 400, 500) — strictly for code blocks and inline identifiers, never for labels or navigation.
 - **Math:** KaTeX rendered at build time, on the reading surface of the active theme.
 - **Numbering:** Real textbook hierarchy (`Chapter 1`, `1.1`, `1.2`, `Chapter 2`, `2.1`). Never zero-padded decorative `01`/`02` numerals.

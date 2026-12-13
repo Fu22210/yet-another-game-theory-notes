@@ -12,6 +12,8 @@
     "push": "node scripts/note.mjs push"
   },
   "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@primer/octicons": "^19.43.0",
     "astro": "^5.16.0",
     "katex": "^0.16.21",
