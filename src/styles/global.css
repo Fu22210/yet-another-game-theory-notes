@@ -1,4 +1,4 @@
-/* Academic Monograph Stylesheet · Pure #ffffff White + Deep Burgundy (#6b1d2f) */
+/* Academic Monograph Stylesheet · Pure #ffffff White + Chestnut Brown (#75451f) */
 
 :root {
   --font-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
@@ -13,10 +13,10 @@
   --code-bg: #f7f6f6;
   --code-border: #e8e5e6;
 
-  /* Deep scholarly burgundy (WCAG AAA 10.7:1 on #ffffff) */
-  --burgundy: #6b1d2f;
-  --burgundy-dark: #4a111f;
-  --burgundy-tint: #f4e3e7;
+  /* Chestnut brown on white */
+  --accent: #75451f;
+  --accent-dark: #503017;
+  --accent-tint: #f2e7dc;
 
   --rail-w: 248px;
   --content-max: 680px;
@@ -53,33 +53,33 @@ body {
   left: 0;
   right: 0;
   height: 5px;
-  background: var(--burgundy);
+  background: var(--accent);
   z-index: 40;
 }
 
 ::selection {
-  background: var(--burgundy-tint);
+  background: var(--accent-tint);
   color: var(--ink);
 }
 
 a {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(107, 29, 47, 0.35);
+  text-decoration-color: rgba(117, 69, 31, 0.35);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 0.14s ease, text-decoration-color 0.14s ease;
 }
 
 a:hover {
-  color: var(--burgundy-dark);
-  text-decoration-color: var(--burgundy-dark);
+  color: var(--accent-dark);
+  text-decoration-color: var(--accent-dark);
 }
 
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -112,7 +112,7 @@ summary:focus-visible {
 }
 
 .home-topbar-brand:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -129,7 +129,7 @@ summary:focus-visible {
 }
 
 .home-topbar-nav > a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -162,7 +162,7 @@ summary:focus-visible {
 .btn-primary {
   display: inline-block;
   padding: 9px 20px;
-  background: var(--burgundy);
+  background: var(--accent);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 500;
@@ -172,7 +172,7 @@ summary:focus-visible {
 }
 
 .btn-primary:hover {
-  background: var(--burgundy-dark);
+  background: var(--accent-dark);
   color: #ffffff;
   text-decoration: none;
 }
@@ -186,8 +186,8 @@ summary:focus-visible {
 }
 
 .btn-link:hover {
-  color: var(--burgundy);
-  text-decoration-color: var(--burgundy);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .cover-stat {
@@ -267,7 +267,7 @@ summary:focus-visible {
 
 .home-toc-all {
   font-size: 0.84rem;
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -305,7 +305,7 @@ summary:focus-visible {
 }
 
 .notes-back-link:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -364,7 +364,7 @@ summary:focus-visible {
 }
 
 .mobile-brand:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -383,7 +383,7 @@ summary:focus-visible {
 }
 
 .mobile-actions a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -416,7 +416,7 @@ summary:focus-visible {
 }
 
 .mobile-drawer-list a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -462,8 +462,8 @@ summary:focus-visible {
 
 .lang-current {
   font-weight: 600;
-  color: var(--burgundy);
-  border-bottom: 1.5px solid var(--burgundy);
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
   padding-bottom: 1px;
 }
 
@@ -491,7 +491,7 @@ summary:focus-visible {
 }
 
 .rail-title:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -553,13 +553,13 @@ summary:focus-visible {
 }
 
 .rail-chapter-link:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
 }
 
 .rail-chapter-link.is-active {
-  border-left-color: var(--burgundy);
-  color: var(--burgundy);
+  border-left-color: var(--accent);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -569,7 +569,7 @@ summary:focus-visible {
 }
 
 .rail-chapter-link.is-active .rail-ch-num {
-  color: var(--burgundy);
+  color: var(--accent);
 }
 
 .rail-sections {
@@ -599,8 +599,8 @@ summary:focus-visible {
 }
 
 .rail-sec-link.is-active {
-  border-left-color: var(--burgundy);
-  color: var(--burgundy);
+  border-left-color: var(--accent);
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -627,7 +627,7 @@ summary:focus-visible {
 
 .rail-footer a:hover,
 .rail-footer button:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -667,7 +667,7 @@ summary:focus-visible {
   margin: 8px 0 0;
   font-size: 1.12rem;
   font-weight: 500;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 
 .book-abstract {
@@ -726,8 +726,8 @@ summary:focus-visible {
 }
 
 .book-meta-links a:hover {
-  color: var(--burgundy);
-  text-decoration-color: var(--burgundy);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .book-meta-links a.author-name {
@@ -737,7 +737,7 @@ summary:focus-visible {
 }
 
 .book-meta-links a.author-name:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -780,7 +780,7 @@ summary:focus-visible {
   font-size: 0.92rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 
 .toc-chapter-link {
@@ -791,7 +791,7 @@ summary:focus-visible {
 }
 
 .toc-chapter-link:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -825,13 +825,13 @@ summary:focus-visible {
 }
 
 .toc-sublist a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
 .toc-subnum {
   font-variant-numeric: tabular-nums;
-  color: var(--burgundy);
+  color: var(--accent);
   margin-right: 4px;
 }
 
@@ -856,7 +856,7 @@ summary:focus-visible {
 }
 
 .toc-part-roman {
-  color: var(--burgundy);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -866,7 +866,7 @@ summary:focus-visible {
 }
 
 .toc-part-title:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -884,7 +884,7 @@ summary:focus-visible {
 }
 
 .rail-part-link:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -896,7 +896,7 @@ summary:focus-visible {
   margin: 0 0 4px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--burgundy);
+  color: var(--accent);
 }
 
 .part-section + .part-section {
@@ -914,7 +914,7 @@ summary:focus-visible {
   display: block;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--burgundy);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -961,13 +961,13 @@ summary:focus-visible {
 .chapter-label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
 
 .chapter-label:hover {
-  color: var(--burgundy-dark);
+  color: var(--accent-dark);
   text-decoration: underline;
 }
 
@@ -985,7 +985,7 @@ summary:focus-visible {
 }
 
 .chapter-links a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -1025,7 +1025,7 @@ summary:focus-visible {
 
 .chapter-body h2::before {
   content: attr(data-sec-prefix);
-  color: var(--burgundy);
+  color: var(--accent);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   margin-right: 10px;
@@ -1136,8 +1136,8 @@ summary:focus-visible {
 }
 
 .code-copy-btn:hover {
-  color: var(--burgundy);
-  border-color: var(--burgundy);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Academic Booktabs Tables */
@@ -1206,7 +1206,7 @@ summary:focus-visible {
 }
 
 .page-footer a:hover {
-  color: var(--burgundy);
+  color: var(--accent);
   text-decoration: underline;
 }
 

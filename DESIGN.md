@@ -9,7 +9,7 @@ Visual contract for `Fu22210/yet-another-game-theory-notes` (academic single-pag
 - **Muted ink:** `#595557` (dates, secondary metadata — WCAG AAA 7.3:1 on white)
 - **Hairline rules:** `#e6e3e4` (quiet 1px dividers)
 - **Code surface:** `#f7f6f6` with `1px solid #e8e5e6`
-- **Accent (deep burgundy):** `#6b1d2f` (hover `#4a111f`, selection `#f4e3e7`) — used sparingly for the top book-spine bar, chapter markers, active navigation state, and links.
+- **Accent (chestnut brown):** `#75451f` (hover `#503017`, selection `#f2e7dc`) — used sparingly for the top book-spine bar, chapter markers, active navigation state, and links.
 
 ## Typography
 - **Primary face:** `Libre Franklin` (weights 400, 500, 600) — strict neo-grotesque for headings, UI, and prose.
