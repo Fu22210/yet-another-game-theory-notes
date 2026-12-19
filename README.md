@@ -4,24 +4,16 @@ These notes are based on the game theory course at the Moscow Institute of Physi
 
 [Watch the MIPT lecture series on YouTube (in Russian, fall 2025).](https://www.youtube.com/playlist?list=PL4_hYwCyhAvax59QcEgEVfbs3F8sSAmci)
 
-This notebook is available in English and Russian. Each edition has a cover with a table of contents and a continuous reading page. Chapters are written in Markdown. Astro builds the pages and KaTeX typesets the mathematics.
+[Open the website](https://fu22210.github.io/yet-another-game-theory-notes/)
 
-## Write a chapter
+## Writing
 
-Install Node.js 22 and run these commands from the project directory.
+The English homepage stands on its own until the first Markdown chapter is added to `notes/en/`. Astro then builds a reading page and adds the table of contents to the homepage.
 
-```sh
-npm ci
-./note new "Nash Equilibrium" --part normal-form --both
-./note dev
-```
-
-Open the local address printed by Astro. Edit the new file in `notes/en/`, and put its translation in the matching file in `notes/ru/`. Each `##` heading adds a numbered section to the contents. The first chapter in a part makes that part visible.
-
-[Read the writing guide in Russian](CONTRIBUTING.md) for examples of formulas, payoff tables, figures, and publishing. Edit [the part list](src/data/parts.ts) to add or reorder bilingual parts.
+With Node.js 22 installed, run `npm ci` once and `./note dev` to preview the site. [The writing guide](CONTRIBUTING.md) covers creating chapters, grouping them into parts, typesetting formulas and publishing.
 
 ## Publication and contributions
 
-The GitHub Pages workflow builds both editions on a push to `main`. Their paths are `/yet-another-game-theory-notes/` and `/yet-another-game-theory-notes/ru/`.
+GitHub Pages publishes the site on each push to `main`. To correct a proof or suggest a clearer example, open an issue or a pull request.
 
-Corrections to a proof, a clearer example, and translations are welcome. Open an issue or a pull request in this repository. The author is [Timofey Karyagin](https://github.com/Fu22210), a researcher at [BRAIn Lab](https://github.com/brain-lab-research).
+The author is [Timofey Karyagin](https://github.com/Fu22210), a researcher at [BRAIn Lab](https://github.com/brain-lab-research).

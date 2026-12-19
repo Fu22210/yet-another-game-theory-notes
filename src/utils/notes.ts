@@ -1,7 +1,15 @@
-import type { CollectionEntry } from 'astro:content';
+import type { MarkdownInstance } from 'astro';
+import { z } from 'astro:schema';
 import { resolvePartMeta, toRoman } from '../data/parts';
 
-export type Lang = 'en' | 'ru';
+const frontmatter = z.object({
+  title: z.string(),
+  part: z.string().optional(),
+  section: z.string().optional(),
+  order: z.number().optional(),
+  date: z.coerce.date().optional(),
+  summary: z.string().optional(),
+});
 
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -9,45 +17,70 @@ export function withBase(path: string): string {
   return `${base}${cleanPath}`;
 }
 
-export function chapterSlug(id: string): string {
-  const parts = id.split('/');
-  return parts[parts.length - 1];
+// A build with no Markdown files must never reuse a previously cached chapter.
+const files = import.meta.glob<MarkdownInstance<Record<string, unknown>>>(
+  '/notes/en/**/*.md',
+  { eager: true }
+);
+
+const chapters = Object.entries(files).map(([path, file]) => {
+  const slug = path.split('/').pop()!.replace(/\.md$/, '');
+  const data = frontmatter.parse(file.frontmatter);
+  const number = slug.match(/^([0-9]+)/);
+  return {
+    slug,
+    data,
+    order: data.order ?? (number ? Number(number[1]) : 9999),
+    Content: file.Content,
+    dateStr: formatDate(data.date),
+    headings: file.getHeadings().filter((heading) => heading.depth === 2),
+  };
+}).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+
+export const book = prepareChapters(chapters);
+
+type Chapter = (typeof chapters)[number];
+
+function prepareChapters(chapters: Chapter[]) {
+  const { hasParts, groups } = groupChaptersByPart(chapters);
+  let number = 0;
+  const numberedGroups = groups.map((group) => ({
+    ...group,
+    items: group.items.map((chapter) => {
+      const num = ++number;
+      return {
+        ...chapter,
+        num,
+        sections: chapter.headings.map((heading, index) => ({
+          id: heading.slug,
+          text: heading.text,
+          label: `${num}.${index + 1}`,
+        })),
+      };
+    }),
+  }));
+  const latestDate = chapters
+    .map((entry) => entry.data.date)
+    .filter((date): date is Date => Boolean(date))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
+  return {
+    hasParts,
+    groups: numberedGroups,
+    totalChapters: chapters.length,
+    latestDateStr: formatDate(latestDate),
+  };
 }
 
-export function noteLang(id: string): Lang {
-  return id.startsWith('ru/') ? 'ru' : 'en';
-}
-
-export function noteOrder(entry: CollectionEntry<'notes'>): number {
-  if (typeof entry.data.order === 'number') return entry.data.order;
-  const match = chapterSlug(entry.id).match(/^(\d+)/);
-  return match ? Number.parseInt(match[1], 10) : 9999;
-}
-
-export function getLangNotes(
-  entries: CollectionEntry<'notes'>[],
-  lang: Lang
-): CollectionEntry<'notes'>[] {
-  return entries
-    .filter((e) => noteLang(e.id) === lang)
-    .sort((a, b) => {
-      const diff = noteOrder(a) - noteOrder(b);
-      return diff !== 0 ? diff : chapterSlug(a.id).localeCompare(chapterSlug(b.id));
-    });
-}
-
-export interface ChapterGroup<T> {
+interface ChapterGroup {
   key: string;
   roman: string | null;
   title: string | null;
-  items: T[];
+  items: Chapter[];
 }
 
-export function groupChaptersByPart<T extends { entry: CollectionEntry<'notes'> }>(
-  chapters: T[],
-  lang: Lang
-): { hasParts: boolean; groups: ChapterGroup<T>[] } {
-  const hasAnyPart = chapters.some((c) => Boolean(c.entry.data.part || c.entry.data.section));
+function groupChaptersByPart(chapters: Chapter[]): { hasParts: boolean; groups: ChapterGroup[] } {
+  const hasAnyPart = chapters.some((c) => Boolean(c.data.part || c.data.section));
 
   if (!hasAnyPart) {
     return {
@@ -58,14 +91,14 @@ export function groupChaptersByPart<T extends { entry: CollectionEntry<'notes'> 
 
   const map = new Map<
     string,
-    { key: string; title: string; sortIndex: number; firstSeen: number; items: T[] }
+    { key: string; title: string; sortIndex: number; firstSeen: number; items: Chapter[] }
   >();
 
   chapters.forEach((ch, idx) => {
-    const raw = ch.entry.data.part || ch.entry.data.section;
-    const meta = resolvePartMeta(raw, lang) ?? {
+    const raw = ch.data.part || ch.data.section;
+    const meta = resolvePartMeta(raw) ?? {
       key: 'other',
-      title: lang === 'ru' ? 'Прочее' : 'Other',
+      title: 'Other',
       sortIndex: 9999,
     };
 
@@ -98,9 +131,9 @@ export function groupChaptersByPart<T extends { entry: CollectionEntry<'notes'> 
   };
 }
 
-export function formatDate(date: Date | undefined, lang: Lang): string | null {
+function formatDate(date: Date | undefined): string | null {
   if (!date) return null;
-  return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+  return new Intl.DateTimeFormat('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

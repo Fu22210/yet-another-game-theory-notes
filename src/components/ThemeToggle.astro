@@ -1,11 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import type { Lang } from '../utils/notes';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const toDark = lang === 'ru' ? 'Включить тёмную тему' : 'Switch to dark theme';
-const toLight = lang === 'ru' ? 'Включить светлую тему' : 'Switch to light theme';
+const toDark = 'Switch to dark theme';
+const toLight = 'Switch to light theme';
 ---
 <button type="button" class="theme-toggle" data-theme-toggle data-to-dark={toDark} data-to-light={toLight} aria-label={toDark} title={toDark}>
   <Icon name="moon" /><Icon name="sun" />

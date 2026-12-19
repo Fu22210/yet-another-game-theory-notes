@@ -1,0 +1,10 @@
+---
+import NotesPage from '../components/NotesPage.astro';
+import { book } from '../utils/notes';
+
+export function getStaticPaths() {
+  return book.totalChapters ? [{ params: { page: 'notes' } }] : [];
+}
+---
+
+<NotesPage />

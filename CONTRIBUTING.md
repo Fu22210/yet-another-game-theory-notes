@@ -1,81 +1,61 @@
-# Как писать конспект по теории игр
+# Writing game theory notes
 
-## Первая глава
+Run the commands below from the project directory. Install Node.js 22 and run `npm ci` once.
 
-В терминале перейди в папку проекта. При первом запуске установи зависимости командой `npm ci` (понадобится Node.js 22). Затем создай главу.
-
-```sh
-./note new "Nash Equilibrium" --part normal-form --both
-```
-
-Если это первая глава, появятся два файла с именем `01-nash-equilibrium.md` в папках `notes/en/` и `notes/ru/`. Открой русский файл в редакторе. Между первыми двумя строками `---` находятся настройки. После второй строки `---` пиши сам конспект. Например, содержимое файла может выглядеть так.
-
-```markdown
----
-title: Равновесие Нэша
-part: normal-form
----
-
-## Как проверить исход
-
-Зафиксируем действия остальных игроков и посмотрим, может ли один игрок
-увеличить свой выигрыш сменой действия. В равновесии это невозможно
-для каждого игрока.
-
-## Игра на координацию
-
-В каждой клетке первым записан выигрыш игрока строки, вторым — игрока столбца.
-
-| Действие | Лево | Право |
-|---|---|---|
-| Верх | (2, 2) | (0, 0) |
-| Низ  | (0, 0) | (1, 1) |
-
-Если выбран исход (Верх, Лево), каждый получает 2.
-Смена действия одним игроком уменьшает его выигрыш до 0.
-```
-
-В английском файле напиши свой перевод. Одинаковые имена файлов связывают главы между языками. Для одной английской заготовки убери `--both`, для одной русской используй `--lang ru`.
-
-## Как посмотреть результат
+## Create a chapter
 
 ```sh
+./note new "Nash Equilibrium"
 ./note dev
 ```
 
-Открой адрес с путём `/yet-another-game-theory-notes/`, который напечатает Astro. Нажми RU и «Открыть конспект». Сохрани изменение в файле — оно появится в браузере. Чтобы остановить сервер, нажми Ctrl+C.
+Open the address printed by Astro. The first command creates `notes/en/01-nash-equilibrium.md` if the directory is empty. Edit it in any Markdown editor. The site uses the title from the header and adds each `##` heading to the table of contents.
 
-## Части и порядок глав
+```markdown
+---
+title: Nash Equilibrium
+---
 
-Начальная часть называется «Игры в нормальной форме» и имеет ключ `normal-form`. Список находится в [src/data/parts.ts](src/data/parts.ts). Чтобы добавить часть, вставь следующий объект в массив `PARTS` в нужном месте.
+## A coordination game
 
-```ts
-{
-  key: 'extensive-form',
-  title: { en: 'Extensive-form Games', ru: 'Игры в развёрнутой форме' },
-},
+Each cell gives the row player’s payoff first.
+
+|       | Left   | Right  |
+|-------|--------|--------|
+| Up    | (2, 2) | (0, 0) |
+| Down  | (0, 0) | (1, 1) |
+
+At (Up, Left) both players earn 2. Either player switching alone would earn 0.
 ```
 
-Чтобы прикрепить главу к новой части, укажи `part: extensive-form` в шапке Markdown-файла. Порядок объектов задаёт порядок частей. Главы внутри части сортируются по числу в начале имени файла. Чтобы задать порядок вручную, добавь поле `order: 2`. Для краткого описания есть поле `summary`, для даты — `date` в формате `YYYY-MM-DD`.
+Run `./note list` to see the chapters. Deleting a chapter’s Markdown file removes it from the next build. When the last file is gone, the site contains only the homepage.
 
-Команда `./note parts` печатает ключи и названия частей, а `./note list` показывает файлы глав. Чтобы удалить главу, удали соответствующий файл в папке нужного языка. Оглавление обновится при сборке.
+## Group chapters into parts
 
-## Формулы, рисунки и ссылки
+Parts are optional. Pass the same name to each chapter in a group.
 
-Формулу внутри строки заключи в одинарные знаки доллара, например `$u_i(s)$`. Формулу отдельной строкой можно записать так.
+```sh
+./note new "Backward Induction" --part "Dynamic Games"
+```
+
+To move a chapter, change its `part` field. To rename a custom part, change that field in all its chapters. To choose the order of parts, add entries such as `{ key: 'dynamic', title: 'Dynamic Games' }` to the `PARTS` array in [src/data/parts.ts](src/data/parts.ts). You can then use `--part dynamic`. Run `./note parts` to see the configured entries. A part appears on the site once it contains a chapter.
+
+The number at the start of each filename determines chapter order within a part. Set `order: 2` to override it. The optional `summary` and `date` fields accept plain text and a date in YYYY-MM-DD format.
+
+## Equations, images and links
+
+Use `$u_i(s)$` for inline math and double dollar signs for a displayed equation.
 
 ```markdown
 $$
-u_i(s_i^*,s_{-i}^*) \ge u_i(s_i,s_{-i}^*) \quad \text{для всех } s_i.
+u_i(s_i^*,s_{-i}^*) \ge u_i(s_i,s_{-i}^*) \quad \text{for all } s_i.
 $$
 ```
 
-Заголовок `##` попадает в оглавление. Используй в нём обычный текст, а длинную формулу вынеси в следующий абзац. Блоки кода поддерживают подсветку. Изображения положи в `public/img/` и ссылайся на них, например `![Дерево игры](/img/game-tree.svg)`.
+Place images in `public/img/` and link to them with `![Game tree](/img/game-tree.svg)`. Link to a chapter with `[Nash Equilibrium](#01-nash-equilibrium)`. For section links, copy the address from the table of contents.
 
-Ссылка `[Равновесие Нэша](#01-nash-equilibrium)` ведёт к главе на странице чтения, а `[Игры в нормальной форме](#part-normal-form)` — к части. Ссылку на подраздел можно скопировать из оглавления.
+## Publish
 
-## Как выложить изменения
+Run `npm run build` to check the site. On a working branch, commit and push that branch, then merge it into `main` when ready to publish.
 
-`npm run build` собирает сайт в `dist/`. В репозитории с настроенными `origin` и GitHub Pages команда `./note push` проверяет сборку, добавляет изменённые файлы в коммит и отправляет его в `main`. После успешного выполнения GitHub Actions обновится сайт. Чтобы проверить список изменений перед отправкой, используй `./note push --dry-run`.
-
-Для исправления через pull request создай отдельную ветку, добавь правку и запусти `npm run build` перед отправкой.
+Use `./note push` only from `main`. It builds the site, stages all changes, commits them and pushes `main` to GitHub. Preview the changes first with `./note push --dry-run`.

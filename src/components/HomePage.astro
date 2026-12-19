@@ -1,5 +1,4 @@
 ---
-import { getCollection, render } from 'astro:content';
 import '../styles/global.css';
 import Icon from './Icon.astro';
 import ThemeScript from './ThemeScript.astro';
@@ -10,75 +9,16 @@ import {
   BRAINLAB_RESEARCH_URL,
   lecturePlaylist,
   REPO_URL,
-  SHOW_LANGUAGE_SWITCH,
-  UI,
-} from '../data/i18n';
-import {
-  chapterSlug,
-  formatDate,
-  getLangNotes,
-  groupChaptersByPart,
-  withBase,
-  type Lang,
-} from '../utils/notes';
+  UI as t,
+} from '../data/site';
+import { book, withBase } from '../utils/notes';
 
-interface Props {
-  lang: Lang;
-}
-
-const { lang } = Astro.props;
-const t = UI[lang];
-const allEntries = await getCollection('notes');
-const langNotes = getLangNotes(allEntries, lang);
-
-const rendered = await Promise.all(
-  langNotes.map(async (entry) => {
-    const { headings } = await render(entry);
-    const slug = chapterSlug(entry.id);
-    return {
-      entry,
-      slug,
-      dateStr: formatDate(entry.data.date, lang),
-      rawH2s: headings.filter((h) => h.depth === 2),
-    };
-  })
-);
-
-const { hasParts, groups: rawGroups } = groupChaptersByPart(rendered, lang);
-
-let runningNum = 0;
-const groups = rawGroups.map((group) => ({
-  ...group,
-  items: group.items.map((item) => {
-    runningNum += 1;
-    const num = runningNum;
-    return {
-      ...item,
-      num,
-      sections: item.rawH2s.map((h, sIdx) => ({
-        id: h.slug,
-        text: h.text,
-        label: `${num}.${sIdx + 1}`,
-      })),
-    };
-  }),
-}));
-
-const totalChapters = runningNum;
-
-const latestDate = langNotes
-  .map((n) => n.data.date)
-  .filter((d): d is Date => Boolean(d))
-  .sort((a, b) => b.getTime() - a.getTime())[0];
-
-const latestDateStr = formatDate(latestDate, lang);
-const homeEn = withBase('/');
-const homeRu = withBase('/ru/');
-const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
+const { hasParts, groups, totalChapters, latestDateStr } = book;
+const notesHref = withBase('/notes/');
 ---
 
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="light dark" />
@@ -93,26 +33,11 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
 
     <div class="home-wrap">
       <header class="home-topbar">
-        <a class="home-topbar-brand" href={lang === 'ru' ? homeRu : homeEn}>{t.brandTitle}</a>
-        <nav class="home-topbar-nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
-          <a href={notesHref}><Icon name="book" />{t.navNotes}</a>
-          {SHOW_LANGUAGE_SWITCH && (
-            <span class="lang-switch" aria-label="Language">
-              {lang === 'en' ? (
-                <span class="lang-current" aria-current="page">EN</span>
-              ) : (
-                <a class="lang-link" href={homeEn}>EN</a>
-              )}
-              <span class="lang-sep" aria-hidden="true">/</span>
-              {lang === 'ru' ? (
-                <span class="lang-current" aria-current="page">RU</span>
-              ) : (
-                <a class="lang-link" href={homeRu}>RU</a>
-              )}
-            </span>
-          )}
-          <a href={REPO_URL ?? AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
-          <ThemeToggle lang={lang} />
+        <a class="home-topbar-brand" href={withBase('/')}>{t.brandTitle}</a>
+        <nav class="home-topbar-nav" aria-label="Main navigation">
+          {totalChapters > 0 && <a href={notesHref}><Icon name="book" />{t.navNotes}</a>}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
+          <ThemeToggle />
         </nav>
       </header>
 
@@ -121,11 +46,11 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
           <h1 class="book-title">{t.brandTitle}</h1>
           <p class="book-subtitle">{t.subtitle}</p>
           <div class="cover-actions">
-            <a class="btn-primary" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>
-            <a class="btn-link playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title[lang]}><Icon name="video" />{lecturePlaylist[lang]}</a>
-            {REPO_URL && <a class="btn-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+            {totalChapters > 0 && <a class="btn-primary" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>}
+            <a class="btn-link playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title}><Icon name="video" />{lecturePlaylist.label}</a>
+            <a class="btn-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
               <Icon name="mark-github" />{t.repoLinkLabel}
-            </a>}
+            </a>
             {totalChapters > 0 && (
               <span class="cover-stat">
                 {t.chaptersWord(totalChapters)}{latestDateStr ? `, ${t.updated(latestDateStr).toLowerCase()}` : ''}
@@ -159,22 +84,20 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
           <div class="fm-row">
             <h2 class="fm-label">{t.contributingHeading}</h2>
             <div class="fm-content">
-              {REPO_URL ? <p>
+              <p>
                 {t.contributingStart}<a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer"><Icon name="issue-opened" />{t.issuesLabel}</a>{t.contributingOr}<a href={`${REPO_URL}/pulls`} target="_blank" rel="noopener noreferrer"><Icon name="git-pull-request" />{t.pullsLabel}</a>{t.contributingEnd}
-              </p> : <p>{t.localContributing} <a href={`mailto:${AUTHOR_EMAIL}`}><Icon name="mail" />{AUTHOR_EMAIL}</a></p>}
+              </p>
             </div>
           </div>
         </section>
 
-        <section class="home-toc" id="contents" aria-label={t.contentsHeading}>
-          <div class="home-toc-header">
-            <h2 class="book-toc-heading">{t.contentsHeading}</h2>
-            {totalChapters > 0 && (
+        {totalChapters > 0 && (
+          <section class="home-toc" id="contents" aria-label={t.contentsHeading}>
+            <div class="home-toc-header">
+              <h2 class="book-toc-heading">{t.contentsHeading}</h2>
               <a class="home-toc-all" href={notesHref}>{t.readNotesCta}</a>
-            )}
-          </div>
-          {totalChapters > 0 ? (
-            groups.map((group) => (
+            </div>
+            {groups.map((group) => (
               <div class="toc-part">
                 {hasParts && group.roman && group.title && (
                   <h3 class="toc-part-heading">
@@ -190,7 +113,7 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
                       <div class="toc-chapter-row">
                         <span class="toc-chapter-num">{ch.num}.</span>
                         <a class="toc-chapter-link" href={`${notesHref}#${ch.slug}`}>
-                          {ch.entry.data.title}
+                          {ch.data.title}
                         </a>
                         <span class="toc-leader" aria-hidden="true"></span>
                         {ch.dateStr && <span class="toc-date">{ch.dateStr}</span>}
@@ -211,16 +134,14 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
                   ))}
                 </ol>
               </div>
-            ))
-          ) : (
-            <p class="empty-state">{t.emptyHome}</p>
-          )}
-        </section>
+            ))}
+          </section>
+        )}
       </main>
 
       <footer class="page-footer">
         <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{t.authorName}</a>
-        {REPO_URL && <a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{REPO_URL.replace('https://github.com/', '')}</a>}
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />{REPO_URL.replace('https://github.com/', '')}</a>
       </footer>
     </div>
   </body>
