@@ -10,6 +10,7 @@ import {
   BRAINLAB_RESEARCH_URL,
   lecturePlaylist,
   REPO_URL,
+  SHOW_LANGUAGE_SWITCH,
   UI,
 } from '../data/i18n';
 import {
@@ -95,19 +96,21 @@ const notesHref = withBase(lang === 'ru' ? '/ru/notes/' : '/notes/');
         <a class="home-topbar-brand" href={lang === 'ru' ? homeRu : homeEn}>{t.brandTitle}</a>
         <nav class="home-topbar-nav" aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
           <a href={notesHref}><Icon name="book" />{t.navNotes}</a>
-          <span class="lang-switch" aria-label="Language">
-            {lang === 'en' ? (
-              <span class="lang-current" aria-current="page">EN</span>
-            ) : (
-              <a class="lang-link" href={homeEn}>EN</a>
-            )}
-            <span class="lang-sep" aria-hidden="true">/</span>
-            {lang === 'ru' ? (
-              <span class="lang-current" aria-current="page">RU</span>
-            ) : (
-              <a class="lang-link" href={homeRu}>RU</a>
-            )}
-          </span>
+          {SHOW_LANGUAGE_SWITCH && (
+            <span class="lang-switch" aria-label="Language">
+              {lang === 'en' ? (
+                <span class="lang-current" aria-current="page">EN</span>
+              ) : (
+                <a class="lang-link" href={homeEn}>EN</a>
+              )}
+              <span class="lang-sep" aria-hidden="true">/</span>
+              {lang === 'ru' ? (
+                <span class="lang-current" aria-current="page">RU</span>
+              ) : (
+                <a class="lang-link" href={homeRu}>RU</a>
+              )}
+            </span>
+          )}
           <a href={REPO_URL ?? AUTHOR_GITHUB_URL} target="_blank" rel="noopener noreferrer"><Icon name="mark-github" />GitHub</a>
           <ThemeToggle lang={lang} />
         </nav>

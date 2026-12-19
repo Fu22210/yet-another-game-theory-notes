@@ -4,7 +4,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import ThemeScript from './ThemeScript.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { AUTHOR_GITHUB_URL, REPO_URL, UI } from '../data/i18n';
+import { AUTHOR_GITHUB_URL, REPO_URL, SHOW_LANGUAGE_SWITCH, UI } from '../data/i18n';
 import {
   chapterSlug,
   formatDate,
@@ -22,7 +22,9 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const allEntries = await getCollection('notes');
 const langNotes = getLangNotes(allEntries, lang);
-const translations = new Set(getLangNotes(allEntries, lang === 'en' ? 'ru' : 'en').map((entry) => chapterSlug(entry.id)));
+const translations = SHOW_LANGUAGE_SWITCH
+  ? new Set(getLangNotes(allEntries, lang === 'en' ? 'ru' : 'en').map((entry) => chapterSlug(entry.id)))
+  : undefined;
 
 const rendered = await Promise.all(
   langNotes.map(async (entry) => {
@@ -92,19 +94,21 @@ const notesRuHref = withBase('/ru/notes/');
           <a class="mobile-brand" href={homeHref}>{t.brandTitle}</a>
           <div class="mobile-actions">
             <a href={homeHref}>{t.navHome}</a>
-            <span class="lang-switch" aria-label="Language">
-              {lang === 'en' ? (
-                <span class="lang-current" aria-current="page">EN</span>
-              ) : (
-                <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
-              )}
-              <span class="lang-sep" aria-hidden="true">/</span>
-              {lang === 'ru' ? (
-                <span class="lang-current" aria-current="page">RU</span>
-              ) : (
-                <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
-              )}
-            </span>
+            {SHOW_LANGUAGE_SWITCH && (
+              <span class="lang-switch" aria-label="Language">
+                {lang === 'en' ? (
+                  <span class="lang-current" aria-current="page">EN</span>
+                ) : (
+                  <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
+                )}
+                <span class="lang-sep" aria-hidden="true">/</span>
+                {lang === 'ru' ? (
+                  <span class="lang-current" aria-current="page">RU</span>
+                ) : (
+                  <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
+                )}
+              </span>
+            )}
             <ThemeToggle lang={lang} />
           </div>
         </div>
@@ -139,19 +143,21 @@ const notesRuHref = withBase('/ru/notes/');
             <a class="rail-title" href={homeHref}>{t.brandTitle}</a>
             <p class="rail-course">{t.subtitle}</p>
           </div>
-          <nav class="lang-switch" aria-label="Language">
-            {lang === 'en' ? (
-              <span class="lang-current" aria-current="page">EN</span>
-            ) : (
-              <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
-            )}
-            <span class="lang-sep" aria-hidden="true">/</span>
-            {lang === 'ru' ? (
-              <span class="lang-current" aria-current="page">RU</span>
-            ) : (
-              <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
-            )}
-          </nav>
+          {SHOW_LANGUAGE_SWITCH && (
+            <nav class="lang-switch" aria-label="Language">
+              {lang === 'en' ? (
+                <span class="lang-current" aria-current="page">EN</span>
+              ) : (
+                <a class="lang-link" href={notesEnHref} data-lang-switch>EN</a>
+              )}
+              <span class="lang-sep" aria-hidden="true">/</span>
+              {lang === 'ru' ? (
+                <span class="lang-current" aria-current="page">RU</span>
+              ) : (
+                <a class="lang-link" href={notesRuHref} data-lang-switch>RU</a>
+              )}
+            </nav>
+          )}
         </div>
 
         <nav class="rail-nav" aria-label={t.contentsHeading}>
@@ -241,7 +247,7 @@ const notesRuHref = withBase('/ru/notes/');
               )}
 
               {group.items.map((ch) => (
-                <article class="chapter" id={ch.slug} data-chapter-num={ch.num} data-translated={translations.has(ch.slug) ? 'yes' : undefined}>
+                <article class="chapter" id={ch.slug} data-chapter-num={ch.num} data-translated={translations?.has(ch.slug) ? 'yes' : undefined}>
                   <header class="chapter-header">
                     <div class="chapter-kicker-row">
                       <a class="chapter-label" href={`#${ch.slug}`}>

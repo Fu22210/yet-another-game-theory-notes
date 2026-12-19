@@ -1,5 +1,7 @@
 import type { Lang } from '../utils/notes';
 
+export const SHOW_LANGUAGE_SWITCH = false;
+
 export const AUTHOR_GITHUB_URL = 'https://github.com/Fu22210';
 export const AUTHOR_EMAIL = 'kariagin.tm@phystech.edu';
 export const BRAINLAB_RESEARCH_URL = 'https://github.com/brain-lab-research';
@@ -63,7 +65,7 @@ export const UI: Record<
     htmlLang: 'en',
     homeTitle: 'Yet Another Game Theory Notes',
     notesTitle: 'Notes | Yet Another Game Theory Notes',
-    metaDesc: 'Personal game theory notes by Timofey Karyagin, available in English and Russian.',
+    metaDesc: 'Timofey Karyagin’s notes on the game theory course at MIPT and its applications.',
     brandTitle: 'Yet Another Game Theory Notes',
     subtitle: 'Strategies, payoffs and equilibria',
     navHome: 'Overview',
@@ -107,7 +109,7 @@ export const UI: Record<
     htmlLang: 'ru',
     homeTitle: 'Ещё один конспект по теории игр',
     notesTitle: 'Конспект | Ещё один конспект по теории игр',
-    metaDesc: 'Личный конспект Тимофея Карягина по теории игр на русском и английском языках.',
+    metaDesc: 'Конспект Тимофея Карягина по курсу теории игр в МФТИ с примерами применения теории игр.',
     brandTitle: 'Ещё один конспект по теории игр',
     subtitle: 'Стратегии, выигрыши и равновесия',
     navHome: 'Обложка',
