@@ -238,11 +238,6 @@ html:not([data-theme]) .theme-toggle,
   text-decoration-color: var(--rule);
 }
 
-.playlist-link {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
 .btn-link:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);

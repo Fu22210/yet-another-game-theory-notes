@@ -3,11 +3,6 @@ export const AUTHOR_EMAIL = 'kariagin.tm@phystech.edu';
 export const BRAINLAB_RESEARCH_URL = 'https://github.com/brain-lab-research';
 const repository = import.meta.env.GITHUB_REPOSITORY || 'Fu22210/yet-another-game-theory-notes';
 export const REPO_URL = `https://github.com/${repository}`;
-export const lecturePlaylist = {
-  url: 'https://www.youtube.com/playlist?list=PL4_hYwCyhAvax59QcEgEVfbs3F8sSAmci',
-  label: 'YouTube lecture playlist',
-  title: 'MIPT game theory lectures in Russian, fall 2025',
-};
 
 export const textbook = {
   url: 'https://library.fa.ru/files/tirole-game.pdf',

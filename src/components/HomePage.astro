@@ -7,7 +7,6 @@ import {
   AUTHOR_EMAIL,
   AUTHOR_GITHUB_URL,
   BRAINLAB_RESEARCH_URL,
-  lecturePlaylist,
   textbook,
   REPO_URL,
   UI as t,
@@ -48,7 +47,6 @@ const notesHref = withBase('/notes/');
           <p class="book-subtitle">{t.subtitle}</p>
           <div class="cover-actions">
             {totalChapters > 0 && <a class="btn-primary" href={notesHref}><Icon name="book" />{t.readNotesCta}</a>}
-            <a class="btn-link playlist-link" href={lecturePlaylist.url} title={lecturePlaylist.title}><Icon name="video" />{lecturePlaylist.label}</a>
             <a class="btn-link" href={REPO_URL} target="_blank" rel="noopener noreferrer">
               <Icon name="mark-github" />{t.repoLinkLabel}
             </a>
