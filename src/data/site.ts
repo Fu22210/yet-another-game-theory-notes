@@ -9,6 +9,12 @@ export const lecturePlaylist = {
   title: 'MIPT game theory lectures in Russian, fall 2025',
 };
 
+export const textbook = {
+  url: 'https://library.fa.ru/files/tirole-game.pdf',
+  title: 'Game Theory',
+  authors: 'Drew Fudenberg and Jean Tirole',
+};
+
 export const UI = {
   homeTitle: 'Yet Another Game Theory Notes',
   notesTitle: 'Notes | Yet Another Game Theory Notes',
@@ -20,7 +26,8 @@ export const UI = {
   readNotesCta: 'Read the notes',
   repoLinkLabel: 'View repository',
   aboutHeading: 'About',
-  about: 'I based these notes on the game theory course at the Moscow Institute of Physics and Technology (MIPT). Alongside the lectures, I’ve tried to include applications of game theory that I wanted to explore further.',
+  about: 'I based these notes on the game theory course at the Moscow Institute of Physics and Technology (MIPT). I also read',
+  applications: 'I’ll try to include interesting applications of game theory in data science and everyday life. How much does each feature contribute to a model’s prediction? What’s a fair way to split a taxi fare when everyone gets out at a different stop?',
   errorsNote: 'I may have made a mistake in a formula or skipped a step in a proof. Please check the reasoning if you use a result.',
   authorHeading: 'Author',
   authorBioStart: 'I’m ',

@@ -8,6 +8,7 @@ import {
   AUTHOR_GITHUB_URL,
   BRAINLAB_RESEARCH_URL,
   lecturePlaylist,
+  textbook,
   REPO_URL,
   UI as t,
 } from '../data/site';
@@ -63,7 +64,12 @@ const notesHref = withBase('/notes/');
           <div class="fm-row">
             <h2 class="fm-label">{t.aboutHeading}</h2>
             <div class="fm-content">
-              <p>{t.about}</p>
+              <p>
+                {t.about}{' '}
+                <a href={textbook.url} target="_blank" rel="noopener noreferrer" type="application/pdf"><Icon name="book" /><cite>{textbook.title}</cite></a>
+                by {textbook.authors}.
+              </p>
+              <p>{t.applications}</p>
               <p class="fm-caveat">{t.errorsNote}</p>
             </div>
           </div>
